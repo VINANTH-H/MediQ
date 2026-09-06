@@ -216,16 +216,9 @@ Always be concise and polite.`
 
             if (toolCall.name === 'generate_invoice') {
                 try {
-                    let patientId = req.user?.id;
-                    let patientName = req.user?.name || "Guest";
-                    let patientPhone = req.user?.phone || "N/A";
-                    
-                    if (!patientId) {
-                        const defaultUser = await User.findOne({});
-                        patientId = defaultUser?._id;
-                        patientName = defaultUser?.name || "Guest";
-                        patientPhone = defaultUser?.phone || "N/A";
-                    }
+                    const patientId = req.user.id;
+                    const patientName = req.user.name;
+                    const patientPhone = req.user.phone || "N/A";
 
                     const { doctorId: docId, date, timeSlot } = toolCall.args;
                     const doctor = await Doctor.findById(docId);

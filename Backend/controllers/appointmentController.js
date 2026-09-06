@@ -63,11 +63,7 @@ export const getAvailableSlots = async (req, res) => {
 // @access  Private (Patient only)
 export const bookAppointment = async (req, res) => {
     try {
-        let patientId = req.user?.id;
-        if (!patientId) {
-            const defaultUser = await User.findOne({});
-            patientId = defaultUser?._id;
-        }
+        const patientId = req.user.id;
         const { doctorId, date, timeSlot, symptoms } = req.body;
 
         if (!doctorId || !date || !timeSlot) {
