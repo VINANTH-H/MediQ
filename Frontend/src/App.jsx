@@ -6,26 +6,39 @@ import MyAppointmentsPage from './Pages/MyAppointmentsPage';
 import ProfilePage from './Pages/ProfilePage';
 import UserLayout from './Layouts/userLayout';
 import DoctorProfilePage from "./Pages/DoctorProfilePage";
+import UserSignupPage from "./Pages/UserSignupPage";
+import SignupPage from "./Pages/SignupPage";
+import DoctorSignupPage from "./Pages/DoctorSignupPage";
+import LoginPage from "./Pages/LoginPage";
+import ProtectedRoute from './Components/ProtectedRoute';
+import LandingPage from './Pages/LandingPage';
 
 
 function App() {
   return (
     <Routes>
-      <Route path="/user" element ={<UserLayout/>}>
+      <Route element={<ProtectedRoute allowedRoles={["user"]} />}>
+       <Route path="/user" element ={<UserLayout/>}>
 
-      <Route path="chat" element={<ChatPage />} />
+        
 
-      <Route path="doctors" element={<DoctorsPage />} />
+        <Route path="chat" element={<ChatPage />} />
 
-      <Route path="/user/doctors/:id" element={<DoctorProfilePage />}
-/>
+        <Route path="doctors" element={<DoctorsPage />} />
 
-      <Route
-        path="appointments"
-        element={<MyAppointmentsPage />}
-      />
-      <Route path="profile" element={<ProfilePage/>}/>
+        <Route path="doctors/:id" element={<DoctorProfilePage />}/>
+
+        <Route path="appointments" element={<MyAppointmentsPage />}/>
+
+        <Route path="profile" element={<ProfilePage/>}/>
       </Route>
+    </Route>
+{/* outside the outlet , Because we dont want the sidebar to be visible during the signup */}
+    <Route path="/user/signup" element={<UserSignupPage />}/> 
+    <Route path="/login" element={<LoginPage />} />
+    <Route path="/signup" element={<SignupPage />}/>
+    <Route path="/doctor/signup" element={<DoctorSignupPage />}/>
+    <Route path="/" element={<LandingPage />} />
     </Routes>
   );
 }

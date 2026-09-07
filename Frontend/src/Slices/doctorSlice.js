@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import axios from "axios";
+import api from "../api/axios";
 
 const initialState = {
   doctors: [],
@@ -15,8 +15,8 @@ export const fetchDoctors = createAsyncThunk(
 
   async (specialization = "All", thunkAPI) => {
     try {
-      const response = await axios.get(
-        "http://localhost:5000/api/doctors",
+      const response = await api.get(
+        "/doctors",
         {
           params: {
             specialization: specialization,
@@ -38,8 +38,8 @@ export const fetchDoctorById = createAsyncThunk(
 
   async (doctorId, thunkAPI) => {
     try {
-      const response = await axios.get(
-        `http://localhost:5000/api/doctors/${doctorId}`
+      const response = await api.get(
+        `/doctors/${doctorId}`
       );
 
       return response.data.doctor;

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import axios from 'axios'
+import api from "../api/axios";
 
 import { useDispatch,useSelector } from "react-redux";
 import { addMessage,setConversationId} from "../Slices/chatSlice";
@@ -44,8 +44,8 @@ dispatch(addMessage(userMessage));
  
   setInput("");
   try {
-    const response = await axios.post(
-      "http://localhost:5000/api/rag/chat",
+    const response = await api.post(
+      "/rag/chat",
       requestBody
     );
     console.log(response.data);

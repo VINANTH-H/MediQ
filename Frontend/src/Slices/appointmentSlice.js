@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import axios from "axios";
+import api from "../api/axios";
 
 const initialState = {
     slots: [],
@@ -26,8 +26,8 @@ export const fetchAvailableSlots = createAsyncThunk(
 
     async ({ doctorId, date }, thunkAPI) => {
         try {
-            const response = await axios.get(
-                "http://localhost:5000/api/appointments/slots",
+            const response = await api.get(
+                "/appointments/slots",
                 {
                     params: {
                         doctorId,
@@ -50,8 +50,8 @@ export const bookAppointment = createAsyncThunk(
     "appointment/bookAppointment",
     async ({ doctorId, date, timeSlot, symptoms }, thunkAPI) => {
         try {
-            const response = await axios.post(
-                "http://localhost:5000/api/appointments/book",
+            const response = await api.post(
+                "/appointments/book",
                 {
                     doctorId,
                     date,
@@ -74,8 +74,8 @@ export const fetchMyAppointments = createAsyncThunk(
     "appointment/fetchMyAppointments",
     async (_, thunkAPI) => {
         try {
-            const response = await axios.get(
-                "http://localhost:5000/api/appointments/my-appointments"
+            const response = await api.get(
+                "/appointments/my-appointments"
             );
 
             return response.data;
