@@ -116,7 +116,12 @@ export const cancelAppointment = createAsyncThunk(
 const appointmentSlice = createSlice({
     name: "appointment",
     initialState,
-    reducers: {},
+    reducers: {
+        resetBookingState: (state) => {
+            state.bookingSuccess = false;
+            state.bookingError = null;
+        }
+    },
     extraReducers: (builder) => {
 
         // Fetch Availabe Slots
@@ -207,4 +212,5 @@ const appointmentSlice = createSlice({
     }
 });
 
+export const { resetBookingState } = appointmentSlice.actions;
 export default appointmentSlice.reducer;

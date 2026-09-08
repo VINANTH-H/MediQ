@@ -16,7 +16,9 @@ const DoctorDashboard = () => {
     dispatch(fetchMyAppointments());
   }, [dispatch]);
 
-  const today = new Date().toISOString().split("T")[0];
+  // Use local timezone date (YYYY-MM-DD) instead of UTC to fix midnight rollover bugs
+  const d = new Date();
+  const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
   // todaysAppointments
   const todaysAppointments = appointments.filter(

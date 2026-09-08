@@ -2,10 +2,15 @@ import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 const LandingPage = () => {
   const navigate = useNavigate();
-  const { isAuthenticated } = useSelector((state) => state.auth);
+  const { isAuthenticated, role } = useSelector((state) => state.auth);
+  
   const handleFindDoctor = () => {
     if (isAuthenticated) {
-      navigate("/user/chat");
+      if (role === "doctor") {
+        navigate("/doctor/dashboard");
+      } else {
+        navigate("/user/chat");
+      }
     } else {
       navigate("/login");
     }
@@ -55,9 +60,8 @@ const LandingPage = () => {
           onClick={handleFindDoctor}
           className="mt-8 px-8 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700"
         >
-          {" "}
-          Find a Doctor{" "}
-        </button>{" "}
+          {isAuthenticated && role === "doctor" ? "Go to Dashboard" : "Find a Doctor"}
+        </button>
       </section>{" "}
       {/* Why Book-My-Doc */}{" "}
       <section className="px-8 py-16 bg-gray-50">

@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from "react-redux";
-import { bookAppointment } from "../Slices/appointmentSlice";
+import { bookAppointment, resetBookingState } from "../Slices/appointmentSlice";
 import { useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 
@@ -24,9 +24,10 @@ const BookingModal = ({
 const navigate = useNavigate();
 useEffect(() => {
   if (bookingSuccess) {
+    dispatch(resetBookingState());
     navigate("/user/appointments");
   }
-}, [bookingSuccess, navigate]);
+}, [bookingSuccess, navigate, dispatch]);
 
   if (!isModalOpen) {
     return null;
