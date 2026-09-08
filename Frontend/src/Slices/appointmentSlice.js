@@ -17,6 +17,11 @@ const initialState = {
     appointmentsLoading: false,
     appointmentsError: null,
 
+
+    // appointment cancel 
+    cancelLoading: false,
+    cancelError: null,
+    cancelSuccess: false,
 };
 
 
@@ -88,6 +93,24 @@ export const fetchMyAppointments = createAsyncThunk(
     }
 );
 
+// Cancel the Appointments
+export const cancelAppointment = createAsyncThunk(
+    "appointment/cancelAppointment",
+    async (appointmentId, thunkAPI) => {
+        try {
+            const response = await api.patch(
+                `/appointments/${appointmentId}/cancel`
+            );
+
+            return response.data;
+        } catch (err) {
+            return thunkAPI.rejectWithValue(
+                err.response?.data || "Failed to cancel appointment"
+            );
+        }
+    }
+);
+
 
 
 const appointmentSlice = createSlice({
@@ -95,6 +118,8 @@ const appointmentSlice = createSlice({
     initialState,
     reducers: {},
     extraReducers: (builder) => {
+
+        // Fetch Availabe Slots
         builder.addCase(fetchAvailableSlots.pending, (state) => {
             state.slotsLoading = true;
             state.slotsError = null;
@@ -115,6 +140,7 @@ const appointmentSlice = createSlice({
         }
         );
 
+        //Book Appointments
         builder.addCase(bookAppointment.pending, (state) => {
             state.bookingLoading = true;
             state.bookingError = null;
@@ -133,6 +159,8 @@ const appointmentSlice = createSlice({
             state.bookingSuccess = false;
         });
 
+
+        // Fetch Appointments
         builder.addCase(fetchMyAppointments.pending, (state) => {
             state.appointmentsLoading = true;
             state.appointmentsError = null;
@@ -147,6 +175,33 @@ const appointmentSlice = createSlice({
         builder.addCase(fetchMyAppointments.rejected, (state, action) => {
             state.appointmentsLoading = false;
             state.appointmentsError = action.payload;
+        });
+
+        // Cancelling the Appointment
+        builder.addCase(cancelAppointment.pending, (state) => {
+            state.cancelLoading = true;
+            state.cancelError = null;
+            state.cancelSuccess = false;
+        })
+
+        builder.addCase(cancelAppointment.fulfilled, (state, action) => {
+            state.cancelLoading = false;
+            state.cancelSuccess = true;
+
+            const updatedAppointment = action.payload.appointment;
+
+            const index = state.appointments.findIndex(
+                (appointment) => appointment._id === updatedAppointment._id
+            );
+
+            if (index !== -1) {
+                state.appointments[index] = updatedAppointment;
+            }
+        })
+
+        builder.addCase(cancelAppointment.rejected, (state, action) => {
+            state.cancelLoading = false;
+            state.cancelError = action.payload;
         });
 
     }

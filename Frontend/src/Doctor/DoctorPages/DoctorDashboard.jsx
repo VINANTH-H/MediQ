@@ -1,6 +1,9 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchMyAppointments } from "../../Slices/appointmentSlice";
+import {
+  fetchMyAppointments,
+  cancelAppointment,
+} from "../../Slices/appointmentSlice";
 
 const DoctorDashboard = () => {
   const dispatch = useDispatch();
@@ -110,7 +113,12 @@ const DoctorDashboard = () => {
 
                     <td className="py-4">
                       {appointment.status === "scheduled" && (
-                        <button className="text-red-600 hover:underline">
+                        <button
+                          onClick={() =>
+                            dispatch(cancelAppointment(appointment._id))
+                          }
+                          className="text-red-600 hover:underline"
+                        >
                           Cancel
                         </button>
                       )}

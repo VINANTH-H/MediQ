@@ -130,6 +130,7 @@ const authSlice = createSlice({
             state.isAuthenticated = false;
             localStorage.removeItem("role");
             localStorage.removeItem("user");
+            localStorage.removeItem("token");
         },
     },
 
