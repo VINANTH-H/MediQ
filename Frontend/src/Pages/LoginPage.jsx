@@ -25,6 +25,11 @@ useEffect(() => {
   }
 }, [isAuthenticated, role, navigate]);
 
+useEffect(()=>{
+  if(isAuthenticated && role == "doctor")
+    navigate("/doctor/dashboard")
+},[isAuthenticated,role,navigate])
+
   const handleChange = (e) => {
   setFormData({
     ...formData,

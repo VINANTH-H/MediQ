@@ -1,44 +1,54 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route } from "react-router-dom";
 
-import ChatPage from './Pages/ChatPage';
-import DoctorsPage from './Pages/DoctorsPage';
-import MyAppointmentsPage from './Pages/MyAppointmentsPage';
-import ProfilePage from './Pages/ProfilePage';
-import UserLayout from './Layouts/userLayout';
+import ChatPage from "./Pages/ChatPage";
+import DoctorsPage from "./Pages/DoctorsPage";
+import MyAppointmentsPage from "./Pages/MyAppointmentsPage";
+import ProfilePage from "./Pages/ProfilePage";
+import UserLayout from "./Layouts/userLayout";
 import DoctorProfilePage from "./Pages/DoctorProfilePage";
 import UserSignupPage from "./Pages/UserSignupPage";
 import SignupPage from "./Pages/SignupPage";
 import DoctorSignupPage from "./Pages/DoctorSignupPage";
 import LoginPage from "./Pages/LoginPage";
-import ProtectedRoute from './Components/ProtectedRoute';
-import LandingPage from './Pages/LandingPage';
-
+import ProtectedRoute from "./Components/ProtectedRoute";
+import LandingPage from "./Pages/LandingPage";
+import DoctorLayout from "./Layouts/DoctorLayout";
+import DoctorDashboard from "./Doctor/DoctorPages/DoctorDashboard";
 
 function App() {
   return (
     <Routes>
-      <Route element={<ProtectedRoute allowedRoles={["user"]} />}>
-       <Route path="/user" element ={<UserLayout/>}>
+      // Doctor Related Routes
+      <Route element={<ProtectedRoute allowedRoles={["doctor"]} />}>
 
-        
+        <Route path="/doctor" element={<DoctorLayout />}>
 
-        <Route path="chat" element={<ChatPage />} />
+          <Route path="dashboard" element={<DoctorDashboard />} />
 
-        <Route path="doctors" element={<DoctorsPage />} />
+          {/* <Route path="profile" element={<DoctorProfile />} /> */}
 
-        <Route path="doctors/:id" element={<DoctorProfilePage />}/>
-
-        <Route path="appointments" element={<MyAppointmentsPage />}/>
-
-        <Route path="profile" element={<ProfilePage/>}/>
+        </Route>
       </Route>
-    </Route>
-{/* outside the outlet , Because we dont want the sidebar to be visible during the signup */}
-    <Route path="/user/signup" element={<UserSignupPage />}/> 
-    <Route path="/login" element={<LoginPage />} />
-    <Route path="/signup" element={<SignupPage />}/>
-    <Route path="/doctor/signup" element={<DoctorSignupPage />}/>
-    <Route path="/" element={<LandingPage />} />
+      // User Realted Routes
+      <Route element={<ProtectedRoute allowedRoles={["user"]} />}>
+        <Route path="/user" element={<UserLayout />}>
+          <Route path="chat" element={<ChatPage />} />
+
+          <Route path="doctors" element={<DoctorsPage />} />
+
+          <Route path="doctors/:id" element={<DoctorProfilePage />} />
+
+          <Route path="appointments" element={<MyAppointmentsPage />} />
+
+          <Route path="profile" element={<ProfilePage />} />
+        </Route>
+      </Route>
+      {/* outside the outlet , Because we dont want the sidebar to be visible during the signup */}
+      <Route path="/user/signup" element={<UserSignupPage />} />
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/signup" element={<SignupPage />} />
+      <Route path="/doctor/signup" element={<DoctorSignupPage />} />
+      <Route path="/" element={<LandingPage />} />
     </Routes>
   );
 }

@@ -78,6 +78,7 @@ export const fetchMyAppointments = createAsyncThunk(
                 "/appointments/my-appointments"
             );
 
+            console.log(response.data)
             return response.data;
         } catch (err) {
             return thunkAPI.rejectWithValue(
