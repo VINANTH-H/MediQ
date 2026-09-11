@@ -8,6 +8,10 @@ const initialState = {
   selectedCategory: "All Doctors",
   selectedDoctor: null,
 
+  // Leave management
+  blockedDates: [],
+  leaveLoading: false,
+  leaveError: null,
 };
 
 export const fetchDoctors = createAsyncThunk(
@@ -46,6 +50,51 @@ export const fetchDoctorById = createAsyncThunk(
     } catch (err) {
       return thunkAPI.rejectWithValue(
         err.response?.data || "Failed to fetch doctor"
+      );
+    }
+  }
+);
+
+// Fetch the logged-in doctor's own profile (to get their blockedDates)
+export const fetchMyDoctorProfile = createAsyncThunk(
+  "doctor/fetchMyDoctorProfile",
+  async (_, thunkAPI) => {
+    try {
+      const response = await api.get("/doctors/me");
+      return response.data.doctor;
+    } catch (err) {
+      return thunkAPI.rejectWithValue(
+        err.response?.data || "Failed to fetch profile"
+      );
+    }
+  }
+);
+
+// Block a date (mark as leave)
+export const blockDate = createAsyncThunk(
+  "doctor/blockDate",
+  async (date, thunkAPI) => {
+    try {
+      const response = await api.post("/doctors/block-date", { date });
+      return response.data.blockedDates;
+    } catch (err) {
+      return thunkAPI.rejectWithValue(
+        err.response?.data || "Failed to block date"
+      );
+    }
+  }
+);
+
+// Unblock a date (remove from leave)
+export const unblockDate = createAsyncThunk(
+  "doctor/unblockDate",
+  async (date, thunkAPI) => {
+    try {
+      const response = await api.delete("/doctors/unblock-date", { data: { date } });
+      return response.data.blockedDates;
+    } catch (err) {
+      return thunkAPI.rejectWithValue(
+        err.response?.data || "Failed to unblock date"
       );
     }
   }
@@ -99,9 +148,42 @@ const doctorSlice = createSlice({
       state.loading = false;
       state.error = action.payload;
     });
+
+    // Fetch My Doctor Profile (for blockedDates)
+    builder.addCase(fetchMyDoctorProfile.fulfilled, (state, action) => {
+      state.blockedDates = action.payload.blockedDates || [];
+    });
+
+    // Block Date
+    builder.addCase(blockDate.pending, (state) => {
+      state.leaveLoading = true;
+      state.leaveError = null;
+    });
+    builder.addCase(blockDate.fulfilled, (state, action) => {
+      state.leaveLoading = false;
+      state.blockedDates = action.payload;
+    });
+    builder.addCase(blockDate.rejected, (state, action) => {
+      state.leaveLoading = false;
+      state.leaveError = action.payload;
+    });
+
+    // Unblock Date
+    builder.addCase(unblockDate.pending, (state) => {
+      state.leaveLoading = true;
+      state.leaveError = null;
+    });
+    builder.addCase(unblockDate.fulfilled, (state, action) => {
+      state.leaveLoading = false;
+      state.blockedDates = action.payload;
+    });
+    builder.addCase(unblockDate.rejected, (state, action) => {
+      state.leaveLoading = false;
+      state.leaveError = action.payload;
+    });
   },
 });
 
-export const { setSelectedCategory} = doctorSlice.actions;
+export const { setSelectedCategory } = doctorSlice.actions;
 
 export default doctorSlice.reducer;

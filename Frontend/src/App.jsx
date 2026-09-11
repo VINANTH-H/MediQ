@@ -15,6 +15,7 @@ import LandingPage from "./Pages/LandingPage";
 import DoctorLayout from "./Layouts/DoctorLayout";
 import DoctorDashboard from "./Doctor/DoctorPages/DoctorDashboard";
 import DoctorProfile from "./Doctor/DoctorPages/DoctorProfile";
+import DoctorLeave from "./Doctor/DoctorPages/DoctorLeave";
 
 function App() {
   return (
@@ -27,6 +28,8 @@ function App() {
           <Route path="dashboard" element={<DoctorDashboard />} />
 
           <Route path="profile" element={<DoctorProfile />} />
+
+          <Route path="leave" element={<DoctorLeave />} />
 
         </Route>
       </Route>
