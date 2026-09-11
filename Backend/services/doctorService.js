@@ -26,18 +26,23 @@ const searchDoctors = async ({ specialty, date, time }) => {
 
         // 2. Filter doctors based on their actual availability for the requested slot
         for (const doctor of doctors) {
-            // A. Generate all possible 1-hour slots for this doctor
+            // A. Skip if the doctor has blocked this date (on leave)
+            if (doctor.blockedDates && doctor.blockedDates.includes(date)) {
+                continue; // Doctor is on leave this day, skip
+            }
+
+            // B. Generate all possible 1-hour slots for this doctor
             let allSlots = [];
             doctor.availableTime.forEach(range => {
                 allSlots = allSlots.concat(generateHourlySlots(range));
             });
 
-            // B. Check if the doctor even works during the requested time slot
+            // C. Check if the doctor even works during the requested time slot
             if (!allSlots.includes(time)) {
                 continue; // Doctor doesn't work at this time, skip
             }
 
-            // C. Check if the doctor already has a booking at this time and date
+            // D. Check if the doctor already has a booking at this time and date
             const existingBooking = await Appointment.findOne({
                 doctor: doctor._id,
                 date,

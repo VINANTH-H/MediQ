@@ -5,7 +5,7 @@ import bcrypt from 'bcryptjs';
 // @route   POST /api/doctors/register
 export const registerDoctor = async (req, res) => {
     try {
-        const { name, specialization, email, password, phone, hospital, experience, availableTime } = req.body;
+        const { name, specialization, email, password, phone, hospital, experience, availableTime, address, fee, bio, languages } = req.body;
 
         // Hash the password
         const salt = await bcrypt.genSalt(10);
@@ -20,7 +20,11 @@ export const registerDoctor = async (req, res) => {
             phone,
             hospital,
             experience,
-            availableTime
+            availableTime,
+            address,
+            fee,
+            bio,
+            languages
         });
 
         res.status(201).json({
@@ -34,6 +38,10 @@ export const registerDoctor = async (req, res) => {
                 hospital: newDoctor.hospital,
                 experience: newDoctor.experience,
                 availableTime: newDoctor.availableTime,
+                address: newDoctor.address,
+                fee: newDoctor.fee,
+                bio: newDoctor.bio,
+                languages: newDoctor.languages,
                 status: newDoctor.status
             }
         });
@@ -50,7 +58,7 @@ export const updateDoctorProfile = async (req, res) => {
     try {
         const doctorId = req.user.id; // securely retrieved from the decoded JWT token
 
-        const { name, phone, specialization, hospital, experience, availableTime } = req.body;
+        const { name, phone, specialization, hospital, experience, availableTime, address, fee, bio, languages } = req.body;
 
         // Create a dynamic update object of changed fields
         const updateFields = {};
@@ -60,6 +68,10 @@ export const updateDoctorProfile = async (req, res) => {
         if (hospital !== undefined) updateFields.hospital = hospital;
         if (experience !== undefined) updateFields.experience = experience;
         if (availableTime !== undefined) updateFields.availableTime = availableTime;
+        if (address !== undefined) updateFields.address = address;
+        if (fee !== undefined) updateFields.fee = fee;
+        if (bio !== undefined) updateFields.bio = bio;
+        if (languages !== undefined) updateFields.languages = languages;
 
         // Perform the update
         const updatedDoctor = await Doctor.findByIdAndUpdate(
@@ -83,6 +95,10 @@ export const updateDoctorProfile = async (req, res) => {
                 hospital: updatedDoctor.hospital,
                 experience: updatedDoctor.experience,
                 availableTime: updatedDoctor.availableTime,
+                address: updatedDoctor.address,
+                fee: updatedDoctor.fee,
+                bio: updatedDoctor.bio,
+                languages: updatedDoctor.languages,
                 status: updatedDoctor.status
             }
         });
@@ -116,6 +132,22 @@ export const getApprovedDoctors = async (req, res) => {
     }
 };
 
+// @desc    Get the logged-in doctor's own profile
+// @route   GET /api/doctors/me
+// @access  Private (Doctor only)
+export const getMyDoctorProfile = async (req, res) => {
+    try {
+        const doctor = await Doctor.findById(req.user.id).select('-password');
+        if (!doctor) {
+            return res.status(404).json({ error: 'Doctor not found' });
+        }
+        res.json({ doctor });
+    } catch (error) {
+        console.error('Error fetching doctor profile:', error);
+        res.status(500).json({ error: 'Failed to fetch profile' });
+    }
+};
+
 // @desc    Get a single doctor by ID
 // @route   GET /api/doctors/:id
 // @access  Public
@@ -139,3 +171,73 @@ export const getDoctorById = async (req, res) => {
         res.status(500).json({ error: 'Failed to fetch doctor' });
     }
 };
+
+// @desc    Block a date (mark as leave)
+// @route   POST /api/doctors/block-date
+// @access  Private (Doctor only)
+export const blockDate = async (req, res) => {
+    try {
+        const doctorId = req.user.id;
+        const { date } = req.body;
+
+        if (!date) {
+            return res.status(400).json({ error: 'Date is required (YYYY-MM-DD format)' });
+        }
+
+        const doctor = await Doctor.findById(doctorId);
+        if (!doctor) {
+            return res.status(404).json({ error: 'Doctor not found' });
+        }
+
+        // Prevent duplicate entries
+        if (doctor.blockedDates.includes(date)) {
+            return res.status(400).json({ error: 'This date is already blocked' });
+        }
+
+        doctor.blockedDates.push(date);
+        await doctor.save();
+
+        res.json({
+            message: `Date ${date} blocked successfully`,
+            blockedDates: doctor.blockedDates
+        });
+    } catch (error) {
+        console.error('Error blocking date:', error);
+        res.status(500).json({ error: 'Failed to block date' });
+    }
+};
+
+// @desc    Unblock a date (remove from leave)
+// @route   DELETE /api/doctors/unblock-date
+// @access  Private (Doctor only)
+export const unblockDate = async (req, res) => {
+    try {
+        const doctorId = req.user.id;
+        const { date } = req.body;
+
+        if (!date) {
+            return res.status(400).json({ error: 'Date is required (YYYY-MM-DD format)' });
+        }
+
+        const doctor = await Doctor.findById(doctorId);
+        if (!doctor) {
+            return res.status(404).json({ error: 'Doctor not found' });
+        }
+
+        if (!doctor.blockedDates.includes(date)) {
+            return res.status(400).json({ error: 'This date is not blocked' });
+        }
+
+        doctor.blockedDates = doctor.blockedDates.filter(d => d !== date);
+        await doctor.save();
+
+        res.json({
+            message: `Date ${date} unblocked successfully`,
+            blockedDates: doctor.blockedDates
+        });
+    } catch (error) {
+        console.error('Error unblocking date:', error);
+        res.status(500).json({ error: 'Failed to unblock date' });
+    }
+};
+

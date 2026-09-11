@@ -65,6 +65,24 @@ export const doctorRegisterSchema = {
     experience: {
         optional: true,
         isInt: { options: { min: 0 }, errorMessage: "Experience must be a positive number" }
+    },
+    address: {
+        optional: true,
+        isString: { errorMessage: "Address must be a string" },
+        trim: true
+    },
+    fee: {
+        optional: true,
+        isInt: { options: { min: 0 }, errorMessage: "Fee must be a positive number" }
+    },
+    bio: {
+        optional: true,
+        isString: { errorMessage: "Bio must be a string" },
+        trim: true
+    },
+    languages: {
+        optional: true,
+        isArray: { errorMessage: "Languages must be an array of strings" }
     }
 };
 
@@ -100,5 +118,23 @@ export const doctorUpdateSchema = {
     availableTime: {
         optional: true,
         isArray: { errorMessage: "Available time must be an array of time slot strings" }
+    },
+    address: {
+        optional: true,
+        isString: { errorMessage: "Address must be a string" },
+        trim: true
+    },
+    fee: {
+        optional: true,
+        isInt: { options: { min: 0 }, errorMessage: "Fee must be a positive number" }
+    },
+    bio: {
+        optional: true,
+        isString: { errorMessage: "Bio must be a string" },
+        trim: true
+    },
+    languages: {
+        optional: true,
+        isArray: { errorMessage: "Languages must be an array of strings" }
     }
 };

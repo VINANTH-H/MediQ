@@ -24,6 +24,20 @@ export const getAvailableSlots = async (req, res) => {
             return res.status(400).json({ error: 'Doctor is not approved to take appointments' });
         }
 
+        // 2a. Check if the doctor has blocked this date (on leave)
+        if (doctor.blockedDates && doctor.blockedDates.includes(date)) {
+            return res.json({
+                date,
+                doctorName: doctor.name,
+                onLeave: true,
+                totalSlots: 0,
+                freeSlotsCount: 0,
+                slots: [],
+                message: 'Doctor is on leave on this date'
+            });
+        }
+
+
         // 2. Generate all possible hourly slots for the doctor
         let allSlots = [];
         doctor.availableTime.forEach(range => {
@@ -148,5 +162,50 @@ export const getMyAppointments = async (req, res) => {
     } catch (error) {
         console.error('Error fetching appointments:', error);
         res.status(500).json({ error: 'Failed to fetch appointments' });
+    }
+};
+
+// @desc    Cancel an appointment
+// @route   PATCH /api/appointments/:id/cancel
+// @access  Private (Doctor or Patient)
+export const cancelAppointment = async (req, res) => {
+    try {
+        const appointmentId = req.params.id;
+        const userId = req.user.id;
+        const role = req.user.role;
+
+        const appointment = await Appointment.findById(appointmentId);
+
+        if (!appointment) {
+            return res.status(404).json({ error: 'Appointment not found' });
+        }
+
+        if (appointment.status === 'cancelled') {
+            return res.status(400).json({ error: 'Appointment is already cancelled' });
+        }
+
+        // Check Authorization: Only the patient who booked it OR the doctor who it's booked with can cancel it
+        if (role === 'doctor' && appointment.doctor.toString() !== userId) {
+            return res.status(403).json({ error: 'Not authorized to cancel this appointment' });
+        } else if (role === 'user' && appointment.patient.toString() !== userId) {
+            return res.status(403).json({ error: 'Not authorized to cancel this appointment' });
+        }
+
+        // Perform cancellation
+        appointment.status = 'cancelled';
+        await appointment.save();
+
+        res.json({
+            message: 'Appointment cancelled successfully',
+            appointment
+        });
+    } catch (error) {
+        console.error('Error cancelling appointment:', error);
+        
+        if (error.kind === 'ObjectId') {
+            return res.status(404).json({ error: 'Appointment not found' });
+        }
+        
+        res.status(500).json({ error: 'Failed to cancel appointment' });
     }
 };

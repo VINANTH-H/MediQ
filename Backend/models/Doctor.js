@@ -14,6 +14,7 @@ const doctorSchema = new mongoose.Schema({
     languages: [{ type: String }],
     bio: { type: String },
     availableTime: [{ type: String }], // Simplified availability for now
+    blockedDates: [{ type: String }],  // Array of YYYY-MM-DD strings for leave/blocked days
     status: { type: String, enum: ['pending', 'approved', 'rejected'], default: 'pending' }
 });
 
