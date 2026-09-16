@@ -111,3 +111,70 @@ export const loginUser = async (req, res) => {
         res.status(500).json({ error: 'Failed to login' });
     }
 };
+
+// @desc    Get user profile
+// @route   GET /api/users/profile
+// @access  Private
+export const getUserProfile = async (req, res) => {
+    try {
+        const user = await User.findById(req.user.id).select('-password');
+        if (!user) {
+            return res.status(404).json({ error: 'User not found' });
+        }
+        res.json({ user });
+    } catch (error) {
+        res.status(500).json({ error: 'Failed to fetch user profile' });
+    }
+};
+
+// @desc    Update user profile
+// @route   PATCH /api/users/profile
+// @access  Private
+export const updateUserProfile = async (req, res) => {
+    try {
+        const user = await User.findById(req.user.id);
+        if (!user) {
+            return res.status(404).json({ error: 'User not found' });
+        }
+
+        const { name, phno, age, gender, bloodGroup, oldPassword, newPassword } = req.body;
+
+        if (name !== undefined) user.name = name;
+        if (phno !== undefined) user.phno = phno;
+        if (age !== undefined) user.age = age;
+        if (gender !== undefined) user.gender = gender;
+        if (bloodGroup !== undefined) user.bloodGroup = bloodGroup;
+
+        // Handle password update
+        if (newPassword && newPassword.trim().length > 0) {
+            if (!oldPassword) {
+                return res.status(400).json({ error: 'Please provide your current password to set a new one.' });
+            }
+            
+            const isMatch = await bcrypt.compare(oldPassword, user.password);
+            if (!isMatch) {
+                return res.status(400).json({ error: 'Current password is incorrect.' });
+            }
+
+            const salt = await bcrypt.genSalt(10);
+            user.password = await bcrypt.hash(newPassword, salt);
+        }
+
+        const updatedUser = await user.save();
+
+        res.json({
+            message: 'Profile updated successfully',
+            user: {
+                _id: updatedUser._id,
+                name: updatedUser.name,
+                email: updatedUser.email,
+                phno: updatedUser.phno,
+                age: updatedUser.age,
+                gender: updatedUser.gender,
+                bloodGroup: updatedUser.bloodGroup
+            }
+        });
+    } catch (error) {
+        res.status(500).json({ error: 'Failed to update user profile' });
+    }
+};
