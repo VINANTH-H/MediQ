@@ -93,3 +93,41 @@ export const getDashboardStats = async (req, res) => {
         res.status(500).json({ error: 'Failed to fetch dashboard stats' });
     }
 };
+
+// 7. Get all KB Rules
+export const getKbRules = async (req, res) => {
+    try {
+        const rules = await KnowledgeBase.find().sort({ createdAt: -1 });
+        res.json(rules);
+    } catch (error) {
+        res.status(500).json({ error: 'Failed to fetch Knowledge Base rules' });
+    }
+};
+
+// 8. Delete a KB Rule
+export const deleteKbRule = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const rule = await KnowledgeBase.findByIdAndDelete(id);
+        if (!rule) {
+            return res.status(404).json({ error: 'Rule not found' });
+        }
+        res.json({ message: 'Knowledge Base rule deleted successfully' });
+    } catch (error) {
+        res.status(500).json({ error: 'Failed to delete Knowledge Base rule' });
+    }
+};
+
+// 9. Delete a Doctor from Registry
+export const deleteDoctor = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const doctor = await Doctor.findByIdAndDelete(id);
+        if (!doctor) {
+            return res.status(404).json({ error: 'Doctor not found' });
+        }
+        res.json({ message: 'Doctor deleted successfully' });
+    } catch (error) {
+        res.status(500).json({ error: 'Failed to delete doctor' });
+    }
+};

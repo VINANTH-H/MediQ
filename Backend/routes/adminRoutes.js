@@ -6,7 +6,10 @@ import {
     rejectDoctor,
     createDoctor,
     addKbRule,
-    getDashboardStats
+    getDashboardStats,
+    getKbRules,
+    deleteKbRule,
+    deleteDoctor
 } from '../controllers/adminController.js';
 
 const router = express.Router();
@@ -18,7 +21,10 @@ router.get('/pending-doctors', getPendingDoctors);
 router.patch('/approve-doctor/:id', approveDoctor);
 router.patch('/reject-doctor/:id', rejectDoctor);
 router.post('/doctors', createDoctor);
+router.delete('/doctors/:id', deleteDoctor);
 router.post('/kb-rules', addKbRule);
+router.get('/kb-rules', getKbRules);
+router.delete('/kb-rules/:id', deleteKbRule);
 router.get('/dashboard-stats', getDashboardStats);
 
 export default router;
