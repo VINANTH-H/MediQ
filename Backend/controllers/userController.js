@@ -42,6 +42,26 @@ export const loginUser = async (req, res) => {
     try {
         const { email, password } = req.body;
 
+        // 0. Check for Hardcoded Admin Account
+        if (email === 'admin@bookmydoc.com' && password === 'admin123') {
+            const token = jwt.sign(
+                { id: 'admin_master_id', email: 'admin@bookmydoc.com', role: 'admin' },
+                process.env.JWT_SECRET,
+                { expiresIn: '7d' }
+            );
+
+            return res.json({
+                message: 'Admin login successful',
+                token,
+                role: 'admin',
+                user: {
+                    _id: 'admin_master_id',
+                    name: 'System Admin',
+                    email: 'admin@bookmydoc.com',
+                }
+            });
+        }
+
         // 1. Search in User collection
         let account = await User.findOne({ email });
         let role = 'user';

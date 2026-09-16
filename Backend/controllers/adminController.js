@@ -72,3 +72,24 @@ export const addKbRule = async (req, res) => {
         res.status(500).json({ error: 'Failed to add KB rule' });
     }
 };
+import User from '../models/User.js';
+import Appointment from '../models/Appointment.js';
+
+// Get total stats for the Admin Dashboard
+export const getDashboardStats = async (req, res) => {
+    try {
+        const totalPatients = await User.countDocuments();
+        const totalVerifiedDoctors = await Doctor.countDocuments({ status: 'approved' });
+        const totalAppointments = await Appointment.countDocuments();
+        
+        // We can also fetch the pending doctors here, or leave it to your existing getPendingDoctors route!
+        // Let's send the stats as a nice clean object
+        res.json({
+            totalPatients,
+            totalVerifiedDoctors,
+            totalAppointments
+        });
+    } catch (error) {
+        res.status(500).json({ error: 'Failed to fetch dashboard stats' });
+    }
+};
