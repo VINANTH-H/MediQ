@@ -3,6 +3,7 @@ import chatReducer from "./Slices/chatSlice"
 import doctorReducer from "./Slices/doctorSlice";
 import appointmentReducer from "./Slices/appointmentSlice";
 import authReducer from "./Slices/authSlice";
+import adminReducer from "./Slices/adminSlice";
 
 const store = configureStore({
   reducer: {
@@ -10,6 +11,7 @@ const store = configureStore({
     doctor: doctorReducer,
     appointment:appointmentReducer,
     auth: authReducer,
+    admin: adminReducer,
   },
 });
 

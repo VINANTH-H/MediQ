@@ -12,10 +12,15 @@ import DoctorSignupPage from "./Pages/DoctorSignupPage";
 import LoginPage from "./Pages/LoginPage";
 import ProtectedRoute from "./Components/ProtectedRoute";
 import LandingPage from "./Pages/LandingPage";
+
+// Doctor imports
 import DoctorLayout from "./Layouts/DoctorLayout";
 import DoctorDashboard from "./Doctor/DoctorPages/DoctorDashboard";
 import DoctorProfile from "./Doctor/DoctorPages/DoctorProfile";
 import DoctorLeave from "./Doctor/DoctorPages/DoctorLeave";
+
+// Admin imports
+import AdminDashboard from "./Admin/AdminPages/AdminDashboard";
 
 function App() {
   return (
@@ -48,11 +53,16 @@ function App() {
         </Route>
       </Route>
       {/* outside the outlet , Because we dont want the sidebar to be visible during the signup */}
+      
       <Route path="/user/signup" element={<UserSignupPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/signup" element={<SignupPage />} />
       <Route path="/doctor/signup" element={<DoctorSignupPage />} />
       <Route path="/" element={<LandingPage />} />
+      {/* Admin Related Routes */}
+      <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
+        <Route path="/admin/dashboard" element={<AdminDashboard />} />
+      </Route>
     </Routes>
   );
 }
