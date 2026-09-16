@@ -132,6 +132,11 @@ const authSlice = createSlice({
             localStorage.removeItem("user");
             localStorage.removeItem("token");
         },
+        updateAuthUser: (state, action) => {
+            if (state.user) {
+                state.user = { ...state.user, ...action.payload };
+            }
+        },
     },
 
     extraReducers: (builder) => {
@@ -205,6 +210,6 @@ const authSlice = createSlice({
     },
 });
 
-export const { logout } = authSlice.actions;
+export const { logout, updateAuthUser } = authSlice.actions;
 
 export default authSlice.reducer;

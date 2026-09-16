@@ -3,8 +3,8 @@ import { Routes, Route } from "react-router-dom";
 import ChatPage from "./Pages/ChatPage";
 import DoctorsPage from "./Pages/DoctorsPage";
 import MyAppointmentsPage from "./Pages/MyAppointmentsPage";
-import ProfilePage from "./Pages/ProfilePage";
-import UserLayout from "./Layouts/userLayout";
+import UserProfile from "./User/UserPages/UserProfile";
+import UserLayout from "./Layouts/UserLayout";
 import DoctorProfilePage from "./Pages/DoctorProfilePage";
 import UserSignupPage from "./Pages/UserSignupPage";
 import SignupPage from "./Pages/SignupPage";
@@ -41,7 +41,7 @@ function App() {
 
         </Route>
       </Route>
-      // User Realted Routes
+      {/* User Related Routes */}
       <Route element={<ProtectedRoute allowedRoles={["user"]} />}>
         <Route path="/user" element={<UserLayout />}>
           <Route path="chat" element={<ChatPage />} />
@@ -52,7 +52,7 @@ function App() {
 
           <Route path="appointments" element={<MyAppointmentsPage />} />
 
-          <Route path="profile" element={<ProfilePage />} />
+          <Route path="profile" element={<UserProfile />} />
         </Route>
       </Route>
       {/* outside the outlet , Because we dont want the sidebar to be visible during the signup */}
