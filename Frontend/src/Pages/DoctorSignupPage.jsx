@@ -98,13 +98,21 @@ return (
       />
       <br />
 
-      <input
-        type="text"
+      <select
         name="specialization"
-        placeholder="Specialization"
         value={formData.specialization}
         onChange={handleChange}
-      />
+        required
+      >
+        <option value="" disabled>Select Specialization</option>
+        <option value="Orthopedic">Orthopedic</option>
+        <option value="Cardiologist">Cardiologist</option>
+        <option value="Dermatologist">Dermatologist</option>
+        <option value="Pediatrician">Pediatrician</option>
+        <option value="Neurologist">Neurologist</option>
+        <option value="ENT Specialist">ENT Specialist</option>
+        <option value="General Physician">General Physician</option>
+      </select>
       <br />
 
       <input

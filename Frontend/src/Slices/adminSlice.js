@@ -42,11 +42,73 @@ export const rejectDoctor = createAsyncThunk("admin/rejectDoctor", async (doctor
 
 
 
+// 5. Thunk to fetch KB Rules
+export const fetchKbRules = createAsyncThunk("admin/fetchKbRules", async (_, thunkAPI) => {
+    try {
+        const response = await api.get("/admin/kb-rules");
+        return response.data;
+    } catch (err) {
+        return thunkAPI.rejectWithValue(err.response?.data || "Failed to fetch KB rules");
+    }
+});
+
+// 6. Thunk to add a KB Rule
+export const addKbRule = createAsyncThunk("admin/addKbRule", async (ruleData, thunkAPI) => {
+    try {
+        const response = await api.post("/admin/kb-rules", ruleData);
+        return response.data;
+    } catch (err) {
+        return thunkAPI.rejectWithValue(err.response?.data || "Failed to add KB rule");
+    }
+});
+
+// 7. Thunk to delete a KB Rule
+export const deleteKbRule = createAsyncThunk("admin/deleteKbRule", async (ruleId, thunkAPI) => {
+    try {
+        await api.delete(`/admin/kb-rules/${ruleId}`);
+        return ruleId;
+    } catch (err) {
+        return thunkAPI.rejectWithValue(err.response?.data || "Failed to delete KB rule");
+    }
+});
+
+// 8. Thunk to fetch all approved doctors for the registry
+export const fetchAllDoctors = createAsyncThunk("admin/fetchAllDoctors", async (_, thunkAPI) => {
+    try {
+        const response = await api.get("/doctors"); // Public route
+        return response.data; // { count, doctors }
+    } catch (err) {
+        return thunkAPI.rejectWithValue(err.response?.data || "Failed to fetch doctors");
+    }
+});
+
+// 9. Thunk to create a new doctor manually
+export const createNewDoctor = createAsyncThunk("admin/createNewDoctor", async (doctorData, thunkAPI) => {
+    try {
+        const response = await api.post("/admin/doctors", doctorData);
+        return response.data;
+    } catch (err) {
+        return thunkAPI.rejectWithValue(err.response?.data || "Failed to create doctor");
+    }
+});
+
+// 10. Thunk to delete a doctor from registry
+export const deleteAdminDoctor = createAsyncThunk("admin/deleteAdminDoctor", async (doctorId, thunkAPI) => {
+    try {
+        await api.delete(`/admin/doctors/${doctorId}`);
+        return doctorId;
+    } catch (err) {
+        return thunkAPI.rejectWithValue(err.response?.data || "Failed to delete doctor");
+    }
+});
+
 const adminSlice = createSlice({
     name: "admin",
     initialState: {
         stats: null,
         pendingDoctors: [],
+        kbRules: [],
+        allDoctors: [],
         loading: false,
         error: null
     },
@@ -84,15 +146,67 @@ const adminSlice = createSlice({
 
         // Handle Reject Doctor
         builder.addCase(rejectDoctor.fulfilled, (state, action) => {
-            // action.payload contains the response from the backend: { message, doctor }
             const rejectedDoctorId = action.payload.doctor._id;
-            
-            // Remove the doctor from the pending queue
             state.pendingDoctors = state.pendingDoctors.filter(
                 (doc) => doc._id !== rejectedDoctorId
             );
         });
 
+        // Handle Fetch KB Rules
+        builder.addCase(fetchKbRules.pending, (state) => { state.loading = true; });
+        builder.addCase(fetchKbRules.fulfilled, (state, action) => {
+            state.loading = false;
+            state.kbRules = action.payload;
+        });
+        builder.addCase(fetchKbRules.rejected, (state, action) => {
+            state.loading = false;
+            state.error = action.payload;
+        });
+
+        // Handle Add KB Rule
+        builder.addCase(addKbRule.pending, (state) => { state.loading = true; });
+        builder.addCase(addKbRule.fulfilled, (state, action) => {
+            state.loading = false;
+            // The backend returns { message, rule }, so we append action.payload.rule
+            state.kbRules.unshift(action.payload.rule);
+        });
+        builder.addCase(addKbRule.rejected, (state, action) => {
+            state.loading = false;
+            state.error = action.payload;
+        });
+
+        // Handle Delete KB Rule
+        builder.addCase(deleteKbRule.fulfilled, (state, action) => {
+            state.kbRules = state.kbRules.filter((rule) => rule._id !== action.payload);
+        });
+
+        // Handle Fetch All Doctors
+        builder.addCase(fetchAllDoctors.pending, (state) => { state.loading = true; });
+        builder.addCase(fetchAllDoctors.fulfilled, (state, action) => {
+            state.loading = false;
+            // The API returns { count, doctors }
+            state.allDoctors = action.payload.doctors || []; 
+        });
+        builder.addCase(fetchAllDoctors.rejected, (state, action) => {
+            state.loading = false;
+            state.error = action.payload;
+        });
+
+        // Handle Create New Doctor
+        builder.addCase(createNewDoctor.pending, (state) => { state.loading = true; });
+        builder.addCase(createNewDoctor.fulfilled, (state, action) => {
+            state.loading = false;
+            state.allDoctors.unshift(action.payload);
+        });
+        builder.addCase(createNewDoctor.rejected, (state, action) => {
+            state.loading = false;
+            state.error = action.payload;
+        });
+
+        // Handle Delete Admin Doctor
+        builder.addCase(deleteAdminDoctor.fulfilled, (state, action) => {
+            state.allDoctors = state.allDoctors.filter((doc) => doc._id !== action.payload);
+        });
     }
 });
 

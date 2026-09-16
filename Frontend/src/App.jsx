@@ -20,7 +20,10 @@ import DoctorProfile from "./Doctor/DoctorPages/DoctorProfile";
 import DoctorLeave from "./Doctor/DoctorPages/DoctorLeave";
 
 // Admin imports
+import AdminLayout from "./Admin/AdminComponents/AdminLayout";
 import AdminDashboard from "./Admin/AdminPages/AdminDashboard";
+import AdminKnowledgeBase from "./Admin/AdminPages/AdminKnowledgeBase";
+import AdminDoctors from "./Admin/AdminPages/AdminDoctors";
 
 function App() {
   return (
@@ -61,7 +64,11 @@ function App() {
       <Route path="/" element={<LandingPage />} />
       {/* Admin Related Routes */}
       <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
-        <Route path="/admin/dashboard" element={<AdminDashboard />} />
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route path="dashboard" element={<AdminDashboard />} />
+          <Route path="doctors" element={<AdminDoctors />} />
+          <Route path="kb-rules" element={<AdminKnowledgeBase />} />
+        </Route>
       </Route>
     </Routes>
   );
