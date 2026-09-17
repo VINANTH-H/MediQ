@@ -152,7 +152,7 @@ export const getMyAppointments = async (req, res) => {
         }
 
         const appointments = await Appointment.find(query)
-            .populate(populateField, 'name email specialization phone phno')
+            .populate(populateField, 'name email specialization phone phno age gender bloodGroup')
             .sort({ date: 1, timeSlot: 1 });
 
         res.json({
