@@ -1,1 +1,19 @@
 @import "tailwindcss";
+
+@theme {
+  /* MediQ Brand Palette */
+  --color-brand: #6D28D9;
+  --color-brand-hover: #5B21B6;
+  --color-brand-soft: #EDE9FE;
+  --color-brand-border: #DDD6FE;
+
+  --color-surface: #FFFFFF;
+  --color-bg: #F3F4F6;
+  --color-card: #FFFFFF;
+
+  --color-text-heading: #111827;
+  --color-text-body: #6B7280;
+  --color-text-dim: #9CA3AF;
+
+  --color-border: #E5E7EB;
+}

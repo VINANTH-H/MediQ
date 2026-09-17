@@ -1,9 +1,10 @@
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+
 const LandingPage = () => {
   const navigate = useNavigate();
   const { isAuthenticated, role } = useSelector((state) => state.auth);
-  
+
   const handleFindDoctor = () => {
     if (isAuthenticated) {
       if (role === "doctor") {
@@ -15,183 +16,125 @@ const LandingPage = () => {
       navigate("/login");
     }
   };
+
   return (
-    <div className="min-h-screen bg-white text-gray-900">
-      
+    <div className="min-h-screen bg-white text-gray-900 font-sans">
+
       {/* Navbar */}
-      <nav className="flex items-center justify-between px-8 py-5 border-b">
-        {" "}
-        <h1 className="text-2xl font-bold text-blue-600"> Book-My-Doc </h1>
-        <div className="flex items-center gap-4">
-          
+      <nav className="flex items-center justify-between px-8 py-4 bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div className="flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-lg bg-violet-700 flex items-center justify-center text-white font-bold text-sm shadow-sm">
+            ♥
+          </div>
+          <span className="text-xl font-bold text-gray-900">MediQ</span>
+        </div>
+        <div className="flex items-center gap-3">
           <button
             onClick={() => navigate("/login")}
-            className="px-5 py-2 text-gray-700 hover:text-blue-600"
+            className="px-5 py-2 text-gray-700 font-medium hover:text-violet-700 transition-colors"
           >
-            
             Login
           </button>
           <button
             onClick={() => navigate("/signup")}
-            className="px-5 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+            className="px-5 py-2 bg-violet-700 text-white rounded-lg font-semibold hover:bg-violet-800 transition-colors shadow-sm"
           >
-            
             Sign Up
           </button>
         </div>
       </nav>
+
       {/* Hero Section */}
-      <section className="px-8 py-20 text-center">
-        
-        <p className="mb-4 text-blue-600 font-semibold">
-          
+      <section className="px-8 py-24 text-center bg-gray-100">
+        <p className="mb-4 text-violet-700 font-semibold text-sm uppercase tracking-widest">
           Your Health, Our Priority
         </p>
-        <h2 className="text-5xl font-bold leading-tight max-w-3xl mx-auto">
-        
-          Your Health, <br /> Just a Click Away.
-        </h2>
-        <p className="mt-6 text-lg text-gray-600 max-w-2xl mx-auto">
-        
-          Find trusted doctors, get personalized recommendations, and book
-          appointments easily with Book-My-Doc.
+        <h1 className="text-5xl font-bold leading-tight max-w-3xl mx-auto text-gray-900">
+          Expert Medical Care,<br />Anytime You Need It.
+        </h1>
+        <p className="mt-6 text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
+          Find trusted doctors, get personalized AI recommendations, and book
+          appointments easily — all in one place.
         </p>
         <button
           onClick={handleFindDoctor}
-          className="mt-8 px-8 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700"
+          className="mt-10 px-8 py-3.5 bg-violet-700 text-white rounded-lg font-semibold hover:bg-violet-800 transition-colors shadow-md text-base"
         >
-          {isAuthenticated && role === "doctor" ? "Go to Dashboard" : "Find a Doctor"}
+          {isAuthenticated && role === "doctor" ? "Go to Dashboard" : "Book an Appointment"}
         </button>
-      </section>{" "}
-      {/* Why Book-My-Doc */}{" "}
-      <section className="px-8 py-16 bg-gray-50">
-        {" "}
+      </section>
+
+      {/* Why MediQ */}
+      <section className="px-8 py-20 bg-white">
         <div className="max-w-6xl mx-auto">
-          {" "}
-          <h3 className="text-3xl font-bold text-center">
-            {" "}
-            Why Book-My-Doc?{" "}
-          </h3>{" "}
-          <p className="text-center text-gray-600 mt-3">
-            {" "}
-            Everything you need to make healthcare simpler.{" "}
-          </p>{" "}
-          <div className="grid md:grid-cols-4 gap-6 mt-10">
-            {" "}
-            <div className="bg-white p-6 rounded-xl border">
-              {" "}
-              <div className="text-3xl mb-4">👨‍⚕️</div>{" "}
-              <h4 className="font-bold text-lg"> Find Doctors </h4>{" "}
-              <p className="mt-2 text-gray-600">
-                {" "}
-                Discover doctors based on specialization and your needs.{" "}
-              </p>{" "}
-            </div>{" "}
-            <div className="bg-white p-6 rounded-xl border">
-              {" "}
-              <div className="text-3xl mb-4">📅</div>{" "}
-              <h4 className="font-bold text-lg"> Easy Booking </h4>{" "}
-              <p className="mt-2 text-gray-600">
-                {" "}
-                Choose an available slot and book your appointment easily.{" "}
-              </p>{" "}
-            </div>{" "}
-            <div className="bg-white p-6 rounded-xl border">
-              {" "}
-              <div className="text-3xl mb-4">💬</div>{" "}
-              <h4 className="font-bold text-lg"> Smart Consultation </h4>{" "}
-              <p className="mt-2 text-gray-600">
-                {" "}
-                Get doctor recommendations through our consultation chat.{" "}
-              </p>{" "}
-            </div>{" "}
-            <div className="bg-white p-6 rounded-xl border">
-              {" "}
-              <div className="text-3xl mb-4">🔒</div>{" "}
-              <h4 className="font-bold text-lg"> Secure </h4>{" "}
-              <p className="mt-2 text-gray-600">
-                {" "}
-                Your account and appointment information are protected.{" "}
-              </p>{" "}
-            </div>{" "}
-          </div>{" "}
-        </div>{" "}
-      </section>{" "}
-      {/* How It Works */}{" "}
-      <section className="px-8 py-16">
-        {" "}
+          <h2 className="text-3xl font-bold text-center text-gray-900">
+            Why MediQ?
+          </h2>
+          <p className="text-center text-gray-500 mt-3 text-base">
+            Everything you need to make healthcare simpler.
+          </p>
+          <div className="grid md:grid-cols-4 gap-6 mt-12">
+            {[
+              { icon: "👨‍⚕️", title: "Find Doctors", desc: "Discover doctors based on specialization and your needs." },
+              { icon: "📅", title: "Easy Booking", desc: "Choose an available slot and book your appointment easily." },
+              { icon: "💬", title: "Smart Consultation", desc: "Get AI-powered doctor recommendations through our chat." },
+              { icon: "🔒", title: "Secure", desc: "Your account and appointment information are always protected." },
+            ].map(({ icon, title, desc }) => (
+              <div key={title} className="bg-white p-6 rounded-xl border border-gray-200 hover:shadow-md transition-shadow">
+                <div className="text-3xl mb-4">{icon}</div>
+                <h3 className="font-bold text-gray-900 text-lg">{title}</h3>
+                <p className="mt-2 text-gray-500 text-sm leading-relaxed">{desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section className="px-8 py-20 bg-gray-100">
         <div className="max-w-5xl mx-auto">
-          {" "}
-          <h3 className="text-3xl font-bold text-center">
-            {" "}
-            How It Works{" "}
-          </h3>{" "}
+          <h2 className="text-3xl font-bold text-center text-gray-900">
+            How It Works
+          </h2>
           <div className="grid md:grid-cols-3 gap-8 mt-12 text-center">
-            {" "}
-            <div>
-              {" "}
-              <div className="w-12 h-12 mx-auto rounded-full bg-blue-600 text-white flex items-center justify-center font-bold">
-                {" "}
-                1{" "}
-              </div>{" "}
-              <h4 className="mt-4 font-bold text-lg"> Find a Doctor </h4>{" "}
-              <p className="mt-2 text-gray-600">
-                {" "}
-                Tell us what kind of doctor you are looking for.{" "}
-              </p>{" "}
-            </div>{" "}
-            <div>
-              {" "}
-              <div className="w-12 h-12 mx-auto rounded-full bg-blue-600 text-white flex items-center justify-center font-bold">
-                {" "}
-                2{" "}
-              </div>{" "}
-              <h4 className="mt-4 font-bold text-lg"> Choose a Slot </h4>{" "}
-              <p className="mt-2 text-gray-600">
-                {" "}
-                Select a convenient date and available time slot.{" "}
-              </p>{" "}
-            </div>{" "}
-            <div>
-              {" "}
-              <div className="w-12 h-12 mx-auto rounded-full bg-blue-600 text-white flex items-center justify-center font-bold">
-                {" "}
-                3{" "}
-              </div>{" "}
-              <h4 className="mt-4 font-bold text-lg">
-                {" "}
-                Book Appointment{" "}
-              </h4>{" "}
-              <p className="mt-2 text-gray-600">
-                {" "}
-                Confirm your appointment and you're all set.{" "}
-              </p>{" "}
-            </div>{" "}
-          </div>{" "}
-        </div>{" "}
-      </section>{" "}
-      {/* Doctor CTA */}{" "}
-      <section className="px-8 py-16 bg-blue-50 text-center">
-        {" "}
-        <h3 className="text-3xl font-bold"> Are you a Doctor? </h3>{" "}
-        <p className="mt-3 text-gray-600">
-          {" "}
-          Join Book-My-Doc and connect with patients.{" "}
-        </p>{" "}
+            {[
+              { step: "1", title: "Find a Doctor", desc: "Tell us what kind of doctor you are looking for." },
+              { step: "2", title: "Choose a Slot", desc: "Select a convenient date and available time slot." },
+              { step: "3", title: "Book Appointment", desc: "Confirm your appointment and you're all set." },
+            ].map(({ step, title, desc }) => (
+              <div key={step}>
+                <div className="w-12 h-12 mx-auto rounded-full bg-violet-700 text-white flex items-center justify-center font-bold text-lg shadow-md">
+                  {step}
+                </div>
+                <h3 className="mt-5 font-bold text-gray-900 text-lg">{title}</h3>
+                <p className="mt-2 text-gray-500 text-sm leading-relaxed">{desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Doctor CTA */}
+      <section className="px-8 py-20 bg-violet-700 text-center">
+        <h2 className="text-3xl font-bold text-white">Are you a Doctor?</h2>
+        <p className="mt-3 text-violet-200 text-base">
+          Join MediQ and connect with patients who need your expertise.
+        </p>
         <button
           onClick={() => navigate("/doctor/signup")}
-          className="mt-6 px-7 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700"
+          className="mt-8 px-7 py-3.5 bg-white text-violet-700 rounded-lg font-bold hover:bg-gray-100 transition-colors shadow-md"
         >
-          {" "}
-          Join as a Doctor{" "}
-        </button>{" "}
-      </section>{" "}
-      {/* Footer */}{" "}
-      <footer className="px-8 py-8 border-t text-center text-gray-500">
-        {" "}
-        <p> © 2026 Book-My-Doc. All rights reserved. </p>{" "}
-      </footer>{" "}
+          Join as a Doctor
+        </button>
+      </section>
+
+      {/* Footer */}
+      <footer className="px-8 py-8 border-t border-gray-200 text-center bg-white">
+        <p className="text-gray-500 text-sm">© 2026 MediQ. All rights reserved.</p>
+      </footer>
+
     </div>
   );
 };
+
 export default LandingPage;
