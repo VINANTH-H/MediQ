@@ -31,6 +31,9 @@ app.use('/api/doctors', doctorRoutes);
 import appointmentRoutes from './routes/appointmentRoutes.js';
 app.use('/api/appointments', appointmentRoutes);
 
+import reviewRoutes from './routes/reviewRoutes.js';
+app.use('/api/reviews', reviewRoutes);
+
 
 const PORT = process.env.PORT || 5000;
 

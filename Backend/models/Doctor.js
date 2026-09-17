@@ -11,6 +11,7 @@ const doctorSchema = new mongoose.Schema({
     fee: { type: Number, required: true, default: 500 },
     address: { type: String, default: 'Main Clinic, Hospital Wing A' },
     rating: { type: Number, default: 4.5 },
+    totalReviews: { type: Number, default: 0 },
     languages: [{ type: String }],
     bio: { type: String },
     availableTime: [{ type: String }], // Simplified availability for now

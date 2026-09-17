@@ -1,6 +1,7 @@
 import Appointment from '../models/Appointment.js';
 import Doctor from '../models/Doctor.js';
 import User from '../models/User.js';
+import Review from '../models/Review.js';
 import { generateHourlySlots } from '../utils/timeUtils.js';
 
 // @desc    Get all available time slots for a doctor on a specific date
@@ -152,16 +153,79 @@ export const getMyAppointments = async (req, res) => {
         }
 
         const appointments = await Appointment.find(query)
-            .populate(populateField, 'name email specialization phone phno age gender bloodGroup')
-            .sort({ date: 1, timeSlot: 1 });
+            .populate(populateField, 'name email specialization phone hospital experience fee address rating totalReviews')
+            .sort({ date: -1, timeSlot: -1 });
+
+        let formattedAppointments = appointments;
+
+        // If patient, attach review information if they've rated this appointment
+        if (role === 'user' && appointments.length > 0) {
+            const appointmentIds = appointments.map(a => a._id);
+            const reviews = await Review.find({ appointment: { $in: appointmentIds } });
+            
+            const reviewMap = {};
+            reviews.forEach(r => {
+                reviewMap[r.appointment.toString()] = {
+                    _id: r._id,
+                    rating: r.rating,
+                    comment: r.comment,
+                    createdAt: r.createdAt
+                };
+            });
+
+            formattedAppointments = appointments.map(app => {
+                const appObj = app.toObject();
+                appObj.review = reviewMap[app._id.toString()] || null;
+                appObj.isRated = !!reviewMap[app._id.toString()];
+                return appObj;
+            });
+        }
 
         res.json({
-            count: appointments.length,
-            appointments
+            count: formattedAppointments.length,
+            appointments: formattedAppointments
         });
     } catch (error) {
         console.error('Error fetching appointments:', error);
         res.status(500).json({ error: 'Failed to fetch appointments' });
+    }
+};
+
+// @desc    Mark an appointment as completed
+// @route   PATCH /api/appointments/:id/complete
+// @access  Private (Doctor only)
+export const completeAppointment = async (req, res) => {
+    try {
+        const appointmentId = req.params.id;
+        const doctorId = req.user.id;
+
+        const appointment = await Appointment.findById(appointmentId);
+
+        if (!appointment) {
+            return res.status(404).json({ error: 'Appointment not found' });
+        }
+
+        if (appointment.doctor.toString() !== doctorId) {
+            return res.status(403).json({ error: 'Not authorized to update this appointment' });
+        }
+
+        if (appointment.status === 'completed') {
+            return res.status(400).json({ error: 'Appointment is already marked as completed' });
+        }
+
+        appointment.status = 'completed';
+        await appointment.save();
+
+        res.json({
+            message: 'Appointment marked as completed successfully',
+            appointment
+        });
+    } catch (error) {
+        console.error('Error completing appointment:', error);
+        if (error.kind === 'ObjectId') {
+            return res.status(404).json({ error: 'Appointment not found' });
+        }
+        res.status(500).json({ error: 'Failed to complete appointment' });
     }
 };
 

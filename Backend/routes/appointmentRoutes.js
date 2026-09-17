@@ -3,7 +3,8 @@ import {
     getAvailableSlots, 
     bookAppointment, 
     getMyAppointments,
-    cancelAppointment
+    cancelAppointment,
+    completeAppointment
 } from '../controllers/appointmentController.js';
 import { protect, restrictTo } from '../middleware/authMiddleware.js';
 
@@ -24,5 +25,9 @@ router.get('/my-appointments', protect, getMyAppointments);
 // @route   PATCH /api/appointments/:id/cancel
 // @desc    Cancel an appointment (Doctor or Patient)
 router.patch('/:id/cancel', protect, cancelAppointment);
+
+// @route   PATCH /api/appointments/:id/complete
+// @desc    Complete an appointment (Doctor only)
+router.patch('/:id/complete', protect, restrictTo('doctor'), completeAppointment);
 
 export default router;
