@@ -15,6 +15,9 @@ const UserSignupPage = () => {
     phno: "",
     password: "",
     confirmPassword: "",
+    age: "",
+    gender: "",
+    bloodGroup: ""
   });
 
   const [passwordError, setPasswordError] = useState("");
@@ -52,6 +55,9 @@ const handleSubmit = (e) => {
       email: formData.email,
       password: formData.password,
       phno: formData.phno,
+      age: formData.age,
+      gender: formData.gender,
+      bloodGroup: formData.bloodGroup
     })
   );
 };
@@ -99,7 +105,39 @@ return (
         value={formData.confirmPassword}
         onChange={handleChange}
       />
-      {passwordError && <p>{passwordError}</p>}
+      <br />
+
+      <input
+        type="number"
+        name="age"
+        placeholder="Age (Optional)"
+        value={formData.age}
+        onChange={handleChange}
+      />
+      <br />
+
+      <select name="gender" value={formData.gender} onChange={handleChange}>
+        <option value="">Select Gender (Optional)</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+      </select>
+      <br />
+
+      <select name="bloodGroup" value={formData.bloodGroup} onChange={handleChange}>
+        <option value="">Select Blood Group (Optional)</option>
+        <option value="A+">A+</option>
+        <option value="A-">A-</option>
+        <option value="B+">B+</option>
+        <option value="B-">B-</option>
+        <option value="O+">O+</option>
+        <option value="O-">O-</option>
+        <option value="AB+">AB+</option>
+        <option value="AB-">AB-</option>
+      </select>
+      <br />
+
+      {passwordError && <p style={{ color: "red" }}>{passwordError}</p>}
 
       {registerLoading && <p>Registering...</p>}
 

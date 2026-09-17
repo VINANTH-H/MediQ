@@ -48,7 +48,7 @@ export const loginUser = createAsyncThunk(
 // Rgister User
 export const registerUser = createAsyncThunk(
     "auth/registerUser",
-    async ({ name, email, password, phno }, thunkAPI) => {
+    async ({ name, email, password, phno, age, gender, bloodGroup }, thunkAPI) => {
         try {
             const response = await axios.post(
                 "http://localhost:5000/api/users/register",
@@ -57,6 +57,9 @@ export const registerUser = createAsyncThunk(
                     email,
                     password,
                     phno,
+                    age: age ? Number(age) : undefined,
+                    gender: gender || undefined,
+                    bloodGroup: bloodGroup || undefined,
                 }
             );
 
