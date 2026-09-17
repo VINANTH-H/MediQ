@@ -83,6 +83,7 @@ const DoctorDashboard = () => {
               <tr className="border-b text-gray-500">
                 <th className="pb-3">Time Slot</th>
                 <th className="pb-3">Patient</th>
+                <th className="pb-3">Age/Gender</th>
                 <th className="pb-3">Symptoms</th>
                 <th className="pb-3">Status</th>
                 <th className="pb-3">Action</th>
@@ -102,6 +103,11 @@ const DoctorDashboard = () => {
                     <td className="py-4">{appointment.timeSlot}</td>
 
                     <td className="py-4">{appointment.patient?.name}</td>
+
+                    <td className="py-4 text-sm text-gray-600">
+                      {appointment.patient?.age ? `${appointment.patient.age}Y` : "N/A"} 
+                      {appointment.patient?.gender ? appointment.patient.gender.charAt(0) : "N/A"}
+                    </td>
 
                     <td className="py-4">
                       {appointment.symptoms || "No symptoms mentioned"}
