@@ -79,6 +79,27 @@ export const userRegisterSchema = {
             options: ['en-IN'],
             errorMessage: "Phone Number is invalid"
         }
+    },
+    age: {
+        optional: true,
+        isNumeric: {
+            errorMessage: "Age must be a number"
+        },
+        toInt: true
+    },
+    gender: {
+        optional: true,
+        isIn: {
+            options: [['Male', 'Female', 'Other']],
+            errorMessage: "Invalid gender"
+        }
+    },
+    bloodGroup: {
+        optional: true,
+        isIn: {
+            options: [['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-']],
+            errorMessage: "Invalid blood group"
+        }
     }
 }
 

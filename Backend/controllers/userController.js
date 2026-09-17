@@ -7,7 +7,7 @@ import jwt from 'jsonwebtoken';
 // @route   POST /api/users/register
 export const registerUser = async (req, res) => {
     try {
-        const { name, email, password, phno } = req.body;
+        const { name, email, password, phno, age, gender, bloodGroup } = req.body;
 
         // Hash the password
         const salt = await bcrypt.genSalt(10);
@@ -18,7 +18,10 @@ export const registerUser = async (req, res) => {
             name,
             email,
             password: hashedPassword,
-            phno
+            phno,
+            age,
+            gender,
+            bloodGroup
         });
 
         res.status(201).json({
@@ -27,7 +30,10 @@ export const registerUser = async (req, res) => {
                 _id: newUser._id,
                 name: newUser.name,
                 email: newUser.email,
-                phno: newUser.phno
+                phno: newUser.phno,
+                age: newUser.age,
+                gender: newUser.gender,
+                bloodGroup: newUser.bloodGroup
             }
         });
     } catch (error) {
