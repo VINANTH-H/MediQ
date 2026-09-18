@@ -27,7 +27,9 @@ function Sidebar() {
           <div className="w-9 h-9 rounded-xl bg-violet-700 flex items-center justify-center text-white text-lg font-bold shadow-sm">
             ♥
           </div>
-          <span className="text-lg font-bold text-gray-900">MediQ</span>
+          <span className="text-lg font-bold text-gray-900">
+            Medi<span className="text-violet-700">Q</span>
+          </span>
         </div>
       </div>
 

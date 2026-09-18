@@ -45,14 +45,20 @@ const AdminDoctors = () => {
       hospital: formData.hospital,
       experience: Number(formData.experience),
       availableTime: slotsArray,
-      status: "approved" // Force approved since admin is creating
+      status: "approved", // Force approved since admin is creating
     };
 
     const result = await dispatch(createNewDoctor(doctorData));
     if (!result.error) {
       setIsModalOpen(false);
       setFormData({
-        name: "", email: "", password: "", specialization: "", hospital: "", experience: "", slots: ""
+        name: "",
+        email: "",
+        password: "",
+        specialization: "",
+        hospital: "",
+        experience: "",
+        slots: "",
       });
     }
   };
@@ -64,183 +70,276 @@ const AdminDoctors = () => {
   };
 
   return (
-    <div className="p-8 font-sans text-gray-800">
+    <div className="max-w-6xl mx-auto px-6 py-8 space-y-8">
       {/* Header Area */}
-      <div className="flex justify-between items-center mb-8">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-4xl font-serif font-bold text-[#1a2b3c] tracking-tight">
-            Doctor Registry Control
-          </h1>
-          <p className="text-gray-500 mt-2 text-lg">
-            Add or edit verified healthcare practitioners in the internal database[cite: 1].
+          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">Doctor Registry Control</h1>
+          <p className="mt-1 text-sm text-gray-500">
+            View, add, and manage verified healthcare practitioners across all clinical specialties.
           </p>
         </div>
         <button
           onClick={() => setIsModalOpen(true)}
-          className="bg-[#a55b41] hover:bg-[#8e4c35] text-white px-6 py-3 rounded-lg font-medium shadow-md transition flex items-center gap-2"
+          className="bg-violet-700 hover:bg-violet-800 text-white px-5 py-2.5 rounded-xl font-semibold text-sm shadow-xs transition flex items-center justify-center gap-2 self-start sm:self-auto"
         >
-          <span className="text-xl">👩‍⚕️</span> Add Doctor Profile
+          <span>👩‍⚕️</span> Add Doctor Profile
         </button>
       </div>
 
       {/* Error Message */}
       {error && (
-        <div className="bg-red-100 text-red-600 p-4 rounded-lg mb-6 shadow-sm border border-red-200">
+        <div className="bg-red-50 text-red-600 p-4 rounded-xl border border-red-200 text-sm">
           {error.error || error.message || "An error occurred"}
         </div>
       )}
 
       {/* Main Table Card */}
-      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden p-6">
+      <div className="bg-white rounded-2xl border border-gray-200 shadow-xs overflow-hidden">
+        {/* Table Header Info */}
+        <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <h2 className="text-base font-bold text-gray-900">Verified Doctors</h2>
+            <span className="bg-violet-50 text-violet-700 border border-violet-100 text-xs font-bold px-2.5 py-0.5 rounded-full">
+              {allDoctors.length} Registered
+            </span>
+          </div>
+        </div>
+
         {loading && allDoctors.length === 0 ? (
-          <p className="text-center py-10 text-gray-500 text-lg">Loading doctors...</p>
+          <div className="flex flex-col items-center justify-center py-16">
+            <div className="w-10 h-10 border-4 border-violet-100 border-t-violet-700 rounded-full animate-spin mb-4"></div>
+            <p className="text-gray-500 font-medium text-sm">Loading doctors registry...</p>
+          </div>
         ) : allDoctors.length === 0 ? (
-          <p className="text-center py-10 text-gray-500 text-lg">No doctors found in the registry.</p>
+          <div className="text-center py-16 px-4">
+            <div className="w-12 h-12 rounded-full bg-gray-100 text-gray-400 flex items-center justify-center mx-auto mb-3 text-xl">
+              👨‍⚕️
+            </div>
+            <h3 className="text-sm font-bold text-gray-900">No doctors registered</h3>
+            <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
+              Get started by adding a new doctor profile using the button above.
+            </p>
+          </div>
         ) : (
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="border-b border-gray-100 text-[#8e4c35] bg-[#faf8f6]">
-                <th className="py-4 px-6 font-semibold">Doctor Name</th>
-                <th className="py-4 px-6 font-semibold">Specialty</th>
-                <th className="py-4 px-6 font-semibold">Hospital</th>
-                <th className="py-4 px-6 font-semibold">Experience</th>
-                <th className="py-4 px-6 font-semibold">Slots</th>
-                <th className="py-4 px-6 font-semibold text-center w-24">Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              {allDoctors.map((doc) => (
-                <tr key={doc._id} className="border-b border-gray-50 hover:bg-gray-50 transition">
-                  <td className="py-5 px-6 font-semibold text-[#1a2b3c]">{doc.name}</td>
-                  <td className="py-5 px-6">
-                    <span className="text-[#a55b41] bg-[#f9ebe6] px-3 py-1 rounded-full text-sm font-medium">
-                      {doc.specialization}
-                    </span>
-                  </td>
-                  <td className="py-5 px-6 text-gray-600">{doc.hospital || "N/A"}</td>
-                  <td className="py-5 px-6 text-gray-600">{doc.experience ? `${doc.experience} Yrs` : "N/A"}</td>
-                  <td className="py-5 px-6">
-                    <p className="font-mono text-sm text-gray-500">
-                      {doc.availableTime?.join(", ") || "None"}
-                    </p>
-                  </td>
-                  <td className="py-5 px-6 text-center">
-                    <button
-                      onClick={() => handleDelete(doc._id)}
-                      className="text-red-500 bg-red-50 hover:bg-red-100 hover:text-red-600 px-4 py-1.5 rounded-full text-sm font-medium transition"
-                    >
-                      Remove
-                    </button>
-                  </td>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="bg-gray-50/70 border-b border-gray-100 text-[11px] font-bold text-gray-400 uppercase tracking-wider">
+                  <th className="py-3.5 px-6">Doctor</th>
+                  <th className="py-3.5 px-6">Specialty</th>
+                  <th className="py-3.5 px-6">Hospital / Clinic</th>
+                  <th className="py-3.5 px-6">Experience</th>
+                  <th className="py-3.5 px-6">Consultation Slots</th>
+                  <th className="py-3.5 px-6 text-right">Action</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-gray-100">
+                {allDoctors.map((doc) => (
+                  <tr key={doc._id} className="hover:bg-gray-50/50 transition">
+                    <td className="py-4 px-6">
+                      <div className="flex items-center gap-3">
+                        <div className="w-9 h-9 rounded-xl bg-violet-100 text-violet-700 font-bold flex items-center justify-center text-sm">
+                          {doc.name?.charAt(0) || "D"}
+                        </div>
+                        <div>
+                          <p className="text-sm font-semibold text-gray-900">{doc.name}</p>
+                          <p className="text-xs text-gray-400">{doc.email}</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="py-4 px-6">
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-violet-50 text-violet-700 border border-violet-100">
+                        {doc.specialization}
+                      </span>
+                    </td>
+                    <td className="py-4 px-6 text-sm text-gray-600">
+                      {doc.hospital || "N/A"}
+                    </td>
+                    <td className="py-4 px-6 text-sm text-gray-600 font-medium">
+                      {doc.experience ? `${doc.experience} Yrs` : "N/A"}
+                    </td>
+                    <td className="py-4 px-6">
+                      {doc.availableTime && doc.availableTime.length > 0 ? (
+                        <div className="flex flex-wrap gap-1.5 max-w-xs">
+                          {doc.availableTime.map((slot, idx) => (
+                            <span
+                              key={idx}
+                              className="font-mono text-[11px] text-gray-600 bg-gray-50 border border-gray-200 px-2 py-0.5 rounded-md"
+                            >
+                              {slot}
+                            </span>
+                          ))}
+                        </div>
+                      ) : (
+                        <span className="text-xs text-gray-400">None</span>
+                      )}
+                    </td>
+                    <td className="py-4 px-6 text-right">
+                      <button
+                        onClick={() => handleDelete(doc._id)}
+                        className="text-red-600 bg-red-50 hover:bg-red-100 hover:text-red-700 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition"
+                      >
+                        Remove
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
 
       {/* Modal overlay */}
       {isModalOpen && (
-        <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-            <div className="p-8">
-              <div className="flex justify-between items-center mb-8">
-                <h2 className="text-2xl font-serif font-bold text-[#1a2b3c]">
-                  Add Doctor Profile
-                </h2>
+        <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-2xl shadow-xl border border-gray-100 w-full max-w-lg overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <div className="p-6 sm:p-8">
+              <div className="flex justify-between items-center mb-6">
+                <div>
+                  <h2 className="text-xl font-bold text-gray-900">Add Doctor Profile</h2>
+                  <p className="text-xs text-gray-500 mt-0.5">
+                    Create a verified practitioner account with schedule slots.
+                  </p>
+                </div>
                 <button
                   onClick={() => setIsModalOpen(false)}
-                  className="text-gray-400 hover:text-gray-600 transition"
+                  className="w-8 h-8 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 flex items-center justify-center transition"
                 >
-                  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                  </svg>
+                  ✕
                 </button>
               </div>
 
               <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-                <input
-                  type="text"
-                  name="name"
-                  placeholder="Dr. Full Name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-5 py-3 border border-gray-200 rounded-xl bg-[#faf8f6] focus:bg-white focus:ring-2 focus:ring-[#a55b41] focus:border-transparent outline-none transition text-gray-700 placeholder-gray-400"
-                />
-
-                <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-1.5">
+                    Full Name
+                  </label>
                   <input
-                    type="email"
-                    name="email"
-                    placeholder="Login Email (Required)"
-                    value={formData.email}
+                    type="text"
+                    name="name"
+                    placeholder="e.g. Dr. Jane Smith"
+                    value={formData.name}
                     onChange={handleChange}
                     required
-                    className="w-full px-5 py-3 border border-gray-200 rounded-xl bg-[#faf8f6] focus:bg-white focus:ring-2 focus:ring-[#a55b41] focus:border-transparent outline-none transition text-gray-700 placeholder-gray-400"
-                  />
-                  <input
-                    type="password"
-                    name="password"
-                    placeholder="Login Password (Required)"
-                    value={formData.password}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-5 py-3 border border-gray-200 rounded-xl bg-[#faf8f6] focus:bg-white focus:ring-2 focus:ring-[#a55b41] focus:border-transparent outline-none transition text-gray-700 placeholder-gray-400"
+                    className="w-full px-4 py-2.5 border border-gray-200 rounded-xl bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-violet-600 focus:border-violet-600 outline-none transition text-sm text-gray-900 placeholder-gray-400"
                   />
                 </div>
 
-                <select
-                  name="specialization"
-                  value={formData.specialization}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-5 py-3 border border-gray-200 rounded-xl bg-[#faf8f6] focus:bg-white focus:ring-2 focus:ring-[#a55b41] focus:border-transparent outline-none transition text-gray-700"
-                >
-                  <option value="" disabled>Select Specialty</option>
-                  <option value="Orthopedic">Orthopedic</option>
-                  <option value="Cardiologist">Cardiologist</option>
-                  <option value="Dermatologist">Dermatologist</option>
-                  <option value="Pediatrician">Pediatrician</option>
-                  <option value="Neurologist">Neurologist</option>
-                  <option value="ENT Specialist">ENT Specialist</option>
-                  <option value="General Physician">General Physician</option>
-                </select>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-1.5">
+                      Email Address
+                    </label>
+                    <input
+                      type="email"
+                      name="email"
+                      placeholder="doctor@hospital.com"
+                      value={formData.email}
+                      onChange={handleChange}
+                      required
+                      className="w-full px-4 py-2.5 border border-gray-200 rounded-xl bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-violet-600 focus:border-violet-600 outline-none transition text-sm text-gray-900 placeholder-gray-400"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-1.5">
+                      Password
+                    </label>
+                    <input
+                      type="password"
+                      name="password"
+                      placeholder="••••••••"
+                      value={formData.password}
+                      onChange={handleChange}
+                      required
+                      className="w-full px-4 py-2.5 border border-gray-200 rounded-xl bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-violet-600 focus:border-violet-600 outline-none transition text-sm text-gray-900 placeholder-gray-400"
+                    />
+                  </div>
+                </div>
 
-                <input
-                  type="text"
-                  name="hospital"
-                  placeholder="Hospital / Medical Clinic"
-                  value={formData.hospital}
-                  onChange={handleChange}
-                  className="w-full px-5 py-3 border border-gray-200 rounded-xl bg-[#faf8f6] focus:bg-white focus:ring-2 focus:ring-[#a55b41] focus:border-transparent outline-none transition text-gray-700 placeholder-gray-400"
-                />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-1.5">
+                      Specialization
+                    </label>
+                    <select
+                      name="specialization"
+                      value={formData.specialization}
+                      onChange={handleChange}
+                      required
+                      className="w-full px-4 py-2.5 border border-gray-200 rounded-xl bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-violet-600 focus:border-violet-600 outline-none transition text-sm text-gray-900"
+                    >
+                      <option value="" disabled>Select Specialty</option>
+                      <option value="Orthopedic">Orthopedic</option>
+                      <option value="Cardiologist">Cardiologist</option>
+                      <option value="Dermatologist">Dermatologist</option>
+                      <option value="Pediatrician">Pediatrician</option>
+                      <option value="Neurologist">Neurologist</option>
+                      <option value="ENT Specialist">ENT Specialist</option>
+                      <option value="General Physician">General Physician</option>
+                    </select>
+                  </div>
 
-                <input
-                  type="number"
-                  name="experience"
-                  placeholder="Years of Experience"
-                  value={formData.experience}
-                  onChange={handleChange}
-                  className="w-full px-5 py-3 border border-gray-200 rounded-xl bg-[#faf8f6] focus:bg-white focus:ring-2 focus:ring-[#a55b41] focus:border-transparent outline-none transition text-gray-700 placeholder-gray-400"
-                />
+                  <div>
+                    <label className="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-1.5">
+                      Experience (Years)
+                    </label>
+                    <input
+                      type="number"
+                      name="experience"
+                      placeholder="e.g. 8"
+                      value={formData.experience}
+                      onChange={handleChange}
+                      className="w-full px-4 py-2.5 border border-gray-200 rounded-xl bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-violet-600 focus:border-violet-600 outline-none transition text-sm text-gray-900 placeholder-gray-400"
+                    />
+                  </div>
+                </div>
 
-                <input
-                  type="text"
-                  name="slots"
-                  placeholder="Slots (comma separated, e.g. 05:00 PM, 06:30 PM)"
-                  value={formData.slots}
-                  onChange={handleChange}
-                  className="w-full px-5 py-3 border border-gray-200 rounded-xl bg-[#faf8f6] focus:bg-white focus:ring-2 focus:ring-[#a55b41] focus:border-transparent outline-none transition text-gray-700 placeholder-gray-400"
-                />
+                <div>
+                  <label className="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-1.5">
+                    Hospital / Medical Clinic
+                  </label>
+                  <input
+                    type="text"
+                    name="hospital"
+                    placeholder="e.g. City Care Hospital, NY"
+                    value={formData.hospital}
+                    onChange={handleChange}
+                    className="w-full px-4 py-2.5 border border-gray-200 rounded-xl bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-violet-600 focus:border-violet-600 outline-none transition text-sm text-gray-900 placeholder-gray-400"
+                  />
+                </div>
 
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full bg-[#a55b41] hover:bg-[#8e4c35] text-white py-4 rounded-xl font-bold text-lg shadow-lg mt-2 transition disabled:opacity-70 flex justify-center items-center"
-                >
-                  {loading ? "Saving..." : "Save Doctor Record"}
-                </button>
+                <div>
+                  <label className="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-1.5">
+                    Consultation Slots (Comma separated)
+                  </label>
+                  <input
+                    type="text"
+                    name="slots"
+                    placeholder="09:00 AM, 11:30 AM, 04:00 PM"
+                    value={formData.slots}
+                    onChange={handleChange}
+                    className="w-full px-4 py-2.5 border border-gray-200 rounded-xl bg-gray-50/50 focus:bg-white focus:ring-2 focus:ring-violet-600 focus:border-violet-600 outline-none transition text-sm text-gray-900 placeholder-gray-400"
+                  />
+                </div>
+
+                <div className="flex gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setIsModalOpen(false)}
+                    className="flex-1 py-3 border border-gray-200 rounded-xl font-bold text-sm text-gray-600 hover:bg-gray-50 transition"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="flex-1 bg-violet-700 hover:bg-violet-800 text-white py-3 rounded-xl font-bold text-sm shadow-xs transition disabled:opacity-70 flex justify-center items-center"
+                  >
+                    {loading ? "Saving..." : "Save Doctor"}
+                  </button>
+                </div>
               </form>
             </div>
           </div>
@@ -251,3 +350,4 @@ const AdminDoctors = () => {
 };
 
 export default AdminDoctors;
+

@@ -26,7 +26,9 @@ const LandingPage = () => {
           <div className="w-8 h-8 rounded-lg bg-violet-700 flex items-center justify-center text-white font-bold text-sm shadow-sm">
             ♥
           </div>
-          <span className="text-xl font-bold text-gray-900">MediQ</span>
+          <span className="text-xl font-bold text-gray-900">
+            Medi<span className="text-violet-700">Q</span>
+          </span>
         </div>
         <div className="flex items-center gap-3">
           <button
