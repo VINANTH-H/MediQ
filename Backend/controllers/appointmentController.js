@@ -143,17 +143,20 @@ export const getMyAppointments = async (req, res) => {
 
         let query = {};
         let populateField = '';
+        let selectFields = '';
 
         if (role === 'doctor') {
             query = { doctor: userId };
-            populateField = 'patient'; // Populate patient details (name, email, etc.)
+            populateField = 'patient'; // Populate patient details
+            selectFields = 'name email phno age gender bloodGroup';
         } else {
             query = { patient: userId };
             populateField = 'doctor'; // Populate doctor details
+            selectFields = 'name email specialization phone hospital experience fee address rating totalReviews';
         }
 
         const appointments = await Appointment.find(query)
-            .populate(populateField, 'name email specialization phone hospital experience fee address rating totalReviews')
+            .populate(populateField, selectFields)
             .sort({ date: -1, timeSlot: -1 });
 
         let formattedAppointments = appointments;

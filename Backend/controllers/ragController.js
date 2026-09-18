@@ -89,8 +89,8 @@ const chat = async (req, res) => {
         }
 
         const model = new ChatGoogleGenerativeAI({
-            modelName: 'gemini-3.5-flash',
-            model: 'gemini-3.5-flash',
+            modelName: 'gemini-3.6-flash',
+            model: 'gemini-3.6-flash',
             apiKey: process.env.GEMINI_API_KEY,
             temperature: 0.1
         });

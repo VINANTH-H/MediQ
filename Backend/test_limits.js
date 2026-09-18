@@ -19,4 +19,4 @@ async function testModel(modelString) {
     }
 }
 
-testModel('gemini-3.5-flash');
+testModel('gemini-3.6-flash');

@@ -30,7 +30,4 @@ const reviewSchema = new mongoose.Schema({
     }
 }, { timestamps: true });
 
-// Prevent duplicate review per appointment
-reviewSchema.index({ appointment: 1 }, { unique: true });
-
 export default mongoose.model('Review', reviewSchema);
