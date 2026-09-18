@@ -120,10 +120,10 @@ export default function BookingInvoice({ data }) {
             {bookingLoading ? (
               <>
                 <div className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin"></div>
-                <span>Booking Appointment...</span>
+                <span>Processing Payment...</span>
               </>
             ) : (
-              <span>Confirm & Book Appointment →</span>
+              <span>Pay ₹{data.total || data.fee || 300} & Confirm →</span>
             )}
           </button>
         )}

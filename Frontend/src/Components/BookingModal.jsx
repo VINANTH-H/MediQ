@@ -21,6 +21,7 @@ const BookingModal = ({
   const { bookingLoading, bookingError, bookingSuccess } = useSelector(
     (state) => state.appointment
   );
+  const user = useSelector((state) => state.auth?.user || state.user?.profile);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -30,6 +31,12 @@ const BookingModal = ({
     }
   }, [bookingSuccess, navigate, dispatch]);
 
+  useEffect(() => {
+    if (isModalOpen) {
+      dispatch(resetBookingState());
+    }
+  }, [isModalOpen, dispatch]);
+
   if (!isModalOpen) {
     return null;
   }
@@ -38,12 +45,14 @@ const BookingModal = ({
     if (!modalDate || !selectedSlot) {
       return;
     }
+    dispatch(resetBookingState());
     dispatch(
       bookAppointment({
         doctorId: selectedDoctor._id,
         date: modalDate,
         timeSlot: selectedSlot,
         symptoms,
+        user,
       })
     );
   };
@@ -187,9 +196,16 @@ const BookingModal = ({
           <button
             onClick={handleConfirmBooking}
             disabled={!modalDate || !selectedSlot || bookingLoading}
-            className="flex-1 py-3 bg-violet-700 dark:bg-violet-600 text-white rounded-xl font-bold hover:bg-violet-800 dark:hover:bg-violet-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm cursor-pointer"
+            className="flex-1 py-3 bg-violet-700 dark:bg-violet-600 text-white rounded-xl font-bold hover:bg-violet-800 dark:hover:bg-violet-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm cursor-pointer flex items-center justify-center gap-2"
           >
-            {bookingLoading ? "Booking..." : "Confirm"}
+            {bookingLoading ? (
+              <>
+                <div className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin"></div>
+                <span>Processing Payment...</span>
+              </>
+            ) : (
+              <span>Pay ₹{selectedDoctor?.fee || 300} & Book →</span>
+            )}
           </button>
         </div>
 

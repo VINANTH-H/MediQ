@@ -44,25 +44,89 @@ export const fetchAvailableSlots = createAsyncThunk(
     }
 );
 
-// Book Appointment
-export const bookAppointment = createAsyncThunk(
-    "appointment/bookAppointment",
-    async ({ doctorId, date, timeSlot, symptoms }, thunkAPI) => {
+// Pay & Book Appointment with Razorpay
+export const payAndBookAppointment = createAsyncThunk(
+    "appointment/payAndBookAppointment",
+    async ({ doctorId, date, timeSlot, symptoms, user }, thunkAPI) => {
         try {
-            const response = await api.post("/appointments/book", {
+            // 1. Create order on backend
+            const orderRes = await api.post("/payments/create-order", {
                 doctorId,
                 date,
                 timeSlot,
-                symptoms,
             });
-            return response.data;
+
+            const { orderId, amount, currency, keyId, doctorName } = orderRes.data;
+
+            // 2. Open Razorpay Checkout Promise
+            return await new Promise((resolve, reject) => {
+                let isSettled = false;
+
+                const options = {
+                    key: keyId,
+                    amount: amount,
+                    currency: currency,
+                    name: "MediQ Healthcare",
+                    description: `Consultation with ${doctorName}`,
+                    order_id: orderId,
+                    handler: async function (response) {
+                        if (isSettled) return;
+                        try {
+                            // 3. Verify payment signature on backend
+                            const verifyRes = await api.post("/payments/verify-payment", {
+                                razorpay_order_id: response.razorpay_order_id,
+                                razorpay_payment_id: response.razorpay_payment_id,
+                                razorpay_signature: response.razorpay_signature,
+                                doctorId,
+                                date,
+                                timeSlot,
+                                symptoms: symptoms || "General Consultation",
+                            });
+
+                            isSettled = true;
+                            resolve(verifyRes.data);
+                        } catch (verifyErr) {
+                            isSettled = true;
+                            const msg = verifyErr.response?.data?.error || verifyErr.response?.data || "Payment verification failed";
+                            reject(typeof msg === 'string' ? msg : JSON.stringify(msg));
+                        }
+                    },
+                    prefill: {
+                        name: user?.name || "Patient",
+                        email: user?.email || "patient@example.com",
+                        contact: user?.phno || "",
+                    },
+                    theme: {
+                        color: "#6D28D9", // MediQ Violet
+                    },
+                    modal: {
+                        ondismiss: function () {
+                            if (!isSettled) {
+                                isSettled = true;
+                                reject("Payment cancelled by user");
+                            }
+                        },
+                    },
+                };
+
+                const razorpay = new window.Razorpay(options);
+                // Do not reject on a single retryable failure inside modal
+                razorpay.on("payment.failed", function (response) {
+                    console.warn("Payment attempt failed in modal:", response.error);
+                });
+                razorpay.open();
+            });
         } catch (err) {
-            return thunkAPI.rejectWithValue(
-                err.response?.data || "Failed to book appointment"
-            );
+            const errorMsg = typeof err === 'string' 
+                ? err 
+                : (err.response?.data?.error || err.response?.data || err.message || "Failed to initiate payment");
+            return thunkAPI.rejectWithValue(errorMsg);
         }
     }
 );
+
+// Alias bookAppointment to payAndBookAppointment for backward compatibility
+export const bookAppointment = payAndBookAppointment;
 
 // Fetch Appointments
 export const fetchMyAppointments = createAsyncThunk(
