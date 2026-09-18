@@ -1,8 +1,5 @@
-export default function ProfilePage(){
-    return(
-        <>
-        <h2>Profile Page</h2>
+import UserProfile from "../User/UserPages/UserProfile";
 
-        </>
-    )
+export default function ProfilePage() {
+  return <UserProfile />;
 }

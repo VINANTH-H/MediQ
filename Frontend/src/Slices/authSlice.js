@@ -1,24 +1,31 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
+import api from "../api/axios";
 
 const initialState = {
     user: JSON.parse(localStorage.getItem("user") || "null"),
     token: localStorage.getItem("token"),
     role: localStorage.getItem("role"),
 
-    //login
+    // login
     loginLoading: false,
     loginError: null,
 
-    // USer - singup 
+    // User - signup 
     registerLoading: false,
     registerError: null,
     registerSuccess: false,
 
-    // Doctor- signup
+    // Doctor - signup
     registerDoctorLoading: false,
     registerDoctorError: null,
     registerDoctorSuccess: false,
+
+    // Profile
+    profileLoading: false,
+    profileError: null,
+    profileSuccess: false,
+    userProfile: null,
 
     isAuthenticated: !!localStorage.getItem("token"),
 };
@@ -30,12 +37,8 @@ export const loginUser = createAsyncThunk(
         try {
             const response = await axios.post(
                 "http://localhost:5000/api/users/login",
-                {
-                    email,
-                    password,
-                }
+                { email, password }
             );
-
             return response.data;
         } catch (err) {
             return thunkAPI.rejectWithValue(
@@ -45,7 +48,7 @@ export const loginUser = createAsyncThunk(
     }
 );
 
-// Rgister User
+// Register User
 export const registerUser = createAsyncThunk(
     "auth/registerUser",
     async ({ name, email, password, phno, age, gender, bloodGroup }, thunkAPI) => {
@@ -62,7 +65,6 @@ export const registerUser = createAsyncThunk(
                     bloodGroup: bloodGroup || undefined,
                 }
             );
-
             return response.data;
         } catch (err) {
             return thunkAPI.rejectWithValue(
@@ -72,45 +74,15 @@ export const registerUser = createAsyncThunk(
     }
 );
 
-// Register doctor
+// Register Doctor
 export const registerDoctor = createAsyncThunk(
     "auth/registerDoctor",
-    async (
-        {
-            name,
-            specialization,
-            email,
-            password,
-            phone,
-            hospital,
-            experience,
-            availableTime,
-            address,
-            fee,
-            bio,
-            languages,
-        },
-        thunkAPI
-    ) => {
+    async (doctorData, thunkAPI) => {
         try {
             const response = await axios.post(
                 "http://localhost:5000/api/doctors/register",
-                {
-                    name,
-                    specialization,
-                    email,
-                    password,
-                    phone,
-                    hospital,
-                    experience,
-                    availableTime,
-                    address,
-                    fee,
-                    bio,
-                    languages,
-                }
+                doctorData
             );
-
             return response.data;
         } catch (err) {
             return thunkAPI.rejectWithValue(
@@ -120,6 +92,35 @@ export const registerDoctor = createAsyncThunk(
     }
 );
 
+// Fetch User Profile
+export const fetchUserProfile = createAsyncThunk(
+    "auth/fetchUserProfile",
+    async (_, thunkAPI) => {
+        try {
+            const response = await api.get("/users/profile");
+            return response.data;
+        } catch (err) {
+            return thunkAPI.rejectWithValue(
+                err.response?.data || "Failed to fetch profile"
+            );
+        }
+    }
+);
+
+// Update User Profile
+export const updateUserProfile = createAsyncThunk(
+    "auth/updateUserProfile",
+    async (updateData, thunkAPI) => {
+        try {
+            const response = await api.patch("/users/profile", updateData);
+            return response.data;
+        } catch (err) {
+            return thunkAPI.rejectWithValue(
+                err.response?.data || "Failed to update profile"
+            );
+        }
+    }
+);
 
 const authSlice = createSlice({
     name: "auth",
@@ -130,6 +131,7 @@ const authSlice = createSlice({
             state.user = null;
             state.token = null;
             state.role = null;
+            state.userProfile = null;
             state.isAuthenticated = false;
             localStorage.removeItem("role");
             localStorage.removeItem("user");
@@ -140,79 +142,109 @@ const authSlice = createSlice({
                 state.user = { ...state.user, ...action.payload };
             }
         },
+        resetProfileStatus: (state) => {
+            state.profileSuccess = false;
+            state.profileError = null;
+        }
     },
 
     extraReducers: (builder) => {
-
-        // Login-User Extra reducers
+        // Login
         builder.addCase(loginUser.pending, (state) => {
             state.loginLoading = true;
             state.loginError = null;
         });
-
         builder.addCase(loginUser.fulfilled, (state, action) => {
             state.loginLoading = false;
             state.loginError = null;
-
             state.user = action.payload.user;
             state.token = action.payload.token;
             state.role = action.payload.role;
-
             state.isAuthenticated = true;
+
             localStorage.setItem("token", action.payload.token);
-
             localStorage.setItem("role", action.payload.role);
-            localStorage.setItem("user",JSON.stringify(action.payload.user)
-            );
+            localStorage.setItem("user", JSON.stringify(action.payload.user));
         });
-
         builder.addCase(loginUser.rejected, (state, action) => {
             state.loginLoading = false;
             state.loginError = action.payload;
         });
 
-        //  User Registration extra-reducers
+        // Register User
         builder.addCase(registerUser.pending, (state) => {
             state.registerLoading = true;
             state.registerError = null;
             state.registerSuccess = false;
         });
-
         builder.addCase(registerUser.fulfilled, (state) => {
             state.registerLoading = false;
             state.registerError = null;
             state.registerSuccess = true;
         });
-
         builder.addCase(registerUser.rejected, (state, action) => {
             state.registerLoading = false;
             state.registerError = action.payload;
             state.registerSuccess = false;
         });
 
-
-        // Doctor Reistration
-
+        // Register Doctor
         builder.addCase(registerDoctor.pending, (state) => {
             state.registerDoctorLoading = true;
             state.registerDoctorError = null;
             state.registerDoctorSuccess = false;
         });
-
         builder.addCase(registerDoctor.fulfilled, (state) => {
             state.registerDoctorLoading = false;
             state.registerDoctorError = null;
             state.registerDoctorSuccess = true;
         });
-
         builder.addCase(registerDoctor.rejected, (state, action) => {
             state.registerDoctorLoading = false;
             state.registerDoctorError = action.payload;
             state.registerDoctorSuccess = false;
         });
+
+        // Fetch Profile
+        builder.addCase(fetchUserProfile.pending, (state) => {
+            state.profileLoading = true;
+            state.profileError = null;
+        });
+        builder.addCase(fetchUserProfile.fulfilled, (state, action) => {
+            state.profileLoading = false;
+            state.profileError = null;
+            state.userProfile = action.payload.user;
+        });
+        builder.addCase(fetchUserProfile.rejected, (state, action) => {
+            state.profileLoading = false;
+            state.profileError = action.payload;
+        });
+
+        // Update Profile
+        builder.addCase(updateUserProfile.pending, (state) => {
+            state.profileLoading = true;
+            state.profileError = null;
+            state.profileSuccess = false;
+        });
+        builder.addCase(updateUserProfile.fulfilled, (state, action) => {
+            state.profileLoading = false;
+            state.profileError = null;
+            state.profileSuccess = true;
+            state.userProfile = action.payload.user;
+            
+            // update local auth user
+            if (state.user) {
+                state.user = { ...state.user, ...action.payload.user };
+                localStorage.setItem("user", JSON.stringify(state.user));
+            }
+        });
+        builder.addCase(updateUserProfile.rejected, (state, action) => {
+            state.profileLoading = false;
+            state.profileError = action.payload;
+            state.profileSuccess = false;
+        });
     },
 });
 
-export const { logout, updateAuthUser } = authSlice.actions;
-
+export const { logout, updateAuthUser, resetProfileStatus } = authSlice.actions;
 export default authSlice.reducer;

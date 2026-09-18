@@ -1,95 +1,95 @@
 import { useState } from "react";
 import api from "../api/axios";
-
-import { useDispatch,useSelector } from "react-redux";
-import { addMessage,setConversationId} from "../Slices/chatSlice";
+import { useDispatch, useSelector } from "react-redux";
+import { addMessage, setConversationId } from "../Slices/chatSlice";
 
 import MessageInput from "../Components/MessageInput";
 import MessageList from "../Components/MessageList";
 
-export default function  ChatPage(){
+export default function ChatPage() {
+  const dispatch = useDispatch();
+  const messages = useSelector((state) => state.chat.messages);
+  const conversationId = useSelector((state) => state.chat.conversationId);
 
-     const dispatch = useDispatch()
-     const messages = useSelector((state)=>{
-      return state.chat.messages
-     })
+  const [input, setInput] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
-       const conversationId = useSelector((state)=>{
-      return state.chat.conversationId
-     })
-     const [input, setInput] = useState("");
-   
-  
-
-   const handleSend = async() => {
-  if (input.trim() === "") {
-    return;
-  }
-
-  const userMessage = {
-    sender: "user",
-    text: input,
-  };
-dispatch(addMessage(userMessage));
- 
-
-
-  const requestBody = {
-    message: input,
-  };
-
-  if (conversationId) {
-    requestBody.conversationId = conversationId;
-  }
- 
-  setInput("");
-  try {
-    const response = await api.post(
-      "/rag/chat",
-      requestBody
-    );
-    console.log(response.data);
-    dispatch(setConversationId(response.data.conversationId))
-
-  //   if (response.data.status === "ready_for_doctor_search") {
-  // const slots = response.data.state.slots;
-
-  // dispatch(
-  //   setBookingDetails({
-  //     symptoms: slots.symptom,
-  //     date: slots.date,
-  //     timeSlot: slots.time,
-  //   })
-  // );
-// }
-
-    const botMessage = {
-        sender:"bot",
-        text: response.data.message,
-        uiComponent: response.data.uiComponent 
+  const handleSend = async () => {
+    if (input.trim() === "" || isLoading) {
+      return;
     }
 
-    dispatch(addMessage(botMessage))
+    const currentText = input;
+    setInput("");
 
-} catch(err){
-    console.log("Error : ",err)
-}
-};
+    // Add user message to UI immediately
+    const userMessage = {
+      sender: "user",
+      text: currentText,
+    };
+    dispatch(addMessage(userMessage));
 
-    return (
-        <div className="p-10">
-        <h2 className="text-4xl font-bold">Chat Page</h2>
-           
-        <MessageList messages={messages} />
+    setIsLoading(true);
 
-        <MessageInput
+    const requestBody = {
+      message: currentText,
+    };
+
+    if (conversationId) {
+      requestBody.conversationId = conversationId;
+    }
+
+    try {
+      const response = await api.post("/rag/chat", requestBody);
+      console.log("Chat Response:", response.data);
+
+      if (response.data.conversationId) {
+        dispatch(setConversationId(response.data.conversationId));
+      }
+
+      const botMessage = {
+        sender: "bot",
+        text: response.data.message,
+        uiComponent: response.data.uiComponent,
+      };
+
+      dispatch(addMessage(botMessage));
+    } catch (err) {
+      console.error("Chat Error:", err);
+      const errorMessage = {
+        sender: "bot",
+        text: "I'm sorry, I encountered an issue while processing your request. Please try again or check your network connection.",
+      };
+      dispatch(addMessage(errorMessage));
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <div className="flex flex-col h-[calc(100vh-2rem)] bg-gray-50 max-w-5xl mx-auto rounded-2xl border border-gray-200 overflow-hidden shadow-xs">
+      {/* Chat Header */}
+      <div className="px-6 py-4 bg-white border-b border-gray-100 flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-violet-700 to-purple-800 flex items-center justify-center text-white font-bold shadow-xs">
+            AI
+          </div>
+          <div>
+            <h2 className="text-base font-bold text-gray-900">MediQ Health Assistant</h2>
+          </div>
+        </div>
+      </div>
+
+      {/* Messages Stream */}
+      <MessageList messages={messages} isLoading={isLoading} />
+
+      {/* Bottom Input Bar */}
+      <MessageInput
         input={input}
         setInput={setInput}
         onSend={handleSend}
+        isLoading={isLoading}
       />
-       
-
-        
-        </div>
-    )
+    </div>
+  );
 }
