@@ -26,8 +26,24 @@ const appointmentSchema = new mongoose.Schema({
     status: {
         type: String,
         enum: ['scheduled', 'completed', 'cancelled'],
-        default: 'scheduled'
+        default: 'scheduled' 
+    },
+     paymentStatus: {
+        type: String,
+        enum: ['pending', 'paid', 'failed', 'refunded'],
+        default: 'pending'
+    },
+    amount: {
+        type: Number,
+        default: 0
+    },
+    razorpayOrderId: {
+        type: String
+    },
+    razorpayPaymentId: {
+        type: String
     }
+
 }, { timestamps: true });
 
 appointmentSchema.index(

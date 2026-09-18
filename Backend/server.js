@@ -34,6 +34,10 @@ app.use('/api/appointments', appointmentRoutes);
 import reviewRoutes from './routes/reviewRoutes.js';
 app.use('/api/reviews', reviewRoutes);
 
+import paymentRoutes from './routes/paymentRoutes.js';
+app.use('/api/payments', paymentRoutes);
+
+
 
 const PORT = process.env.PORT || 5000;
 
