@@ -60,9 +60,9 @@ export default function RatingModal({ isOpen, onClose, appointment }) {
   const currentDisplayRating = hoverRating || rating;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs transition-opacity animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 dark:bg-black/80 backdrop-blur-xs transition-opacity animate-fade-in">
       <div 
-        className="bg-white rounded-2xl max-w-md w-full border border-gray-100 shadow-2xl overflow-hidden transform transition-all scale-100"
+        className="bg-white dark:bg-gray-900 rounded-2xl max-w-md w-full border border-gray-100 dark:border-gray-800 shadow-2xl overflow-hidden transform transition-all scale-100"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
@@ -93,11 +93,11 @@ export default function RatingModal({ isOpen, onClose, appointment }) {
           {/* Success State */}
           {ratingSuccess ? (
             <div className="text-center py-8">
-              <div className="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-3xl mx-auto mb-4 animate-bounce">
+              <div className="w-16 h-16 bg-green-100 dark:bg-green-950/60 text-green-600 dark:text-green-400 rounded-full flex items-center justify-center text-3xl mx-auto mb-4 animate-bounce">
                 ✓
               </div>
-              <h4 className="text-lg font-bold text-gray-900">Rating Submitted!</h4>
-              <p className="text-sm text-gray-500 mt-1">
+              <h4 className="text-lg font-bold text-gray-900 dark:text-white">Rating Submitted!</h4>
+              <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
                 Thank you for helping other patients with your feedback.
               </p>
             </div>
@@ -105,7 +105,7 @@ export default function RatingModal({ isOpen, onClose, appointment }) {
             <>
               {/* Star Rating Section */}
               <div className="text-center">
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
                   How was your consultation experience?
                 </label>
 
@@ -124,7 +124,7 @@ export default function RatingModal({ isOpen, onClose, appointment }) {
                         className={
                           star <= currentDisplayRating
                             ? "text-amber-400 drop-shadow-xs"
-                            : "text-gray-200"
+                            : "text-gray-200 dark:text-gray-700"
                         }
                       >
                         ★
@@ -134,14 +134,14 @@ export default function RatingModal({ isOpen, onClose, appointment }) {
                 </div>
 
                 {/* Rating description */}
-                <p className="text-xs font-semibold text-violet-700 min-h-[1.25rem]">
+                <p className="text-xs font-semibold text-violet-700 dark:text-violet-400 min-h-[1.25rem]">
                   {ratingLabels[currentDisplayRating]}
                 </p>
               </div>
 
               {/* Review / Comment Textarea */}
               <div>
-                <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-2">
                   Write a Review (Optional)
                 </label>
                 <textarea
@@ -150,16 +150,16 @@ export default function RatingModal({ isOpen, onClose, appointment }) {
                   onChange={(e) => setComment(e.target.value)}
                   placeholder="Share details about the doctor's diagnosis, friendliness, or clinic experience..."
                   maxLength={500}
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 text-gray-900 text-sm placeholder-gray-400 focus:outline-hidden focus:ring-2 focus:ring-violet-700 focus:border-transparent transition-all resize-none"
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 text-sm focus:outline-hidden focus:ring-2 focus:ring-violet-700 focus:border-transparent transition-all resize-none"
                 />
-                <div className="text-right text-xs text-gray-400 mt-1">
+                <div className="text-right text-xs text-gray-400 dark:text-gray-500 mt-1">
                   {comment.length}/500
                 </div>
               </div>
 
               {/* Error Message */}
               {ratingError && (
-                <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-red-600 text-xs font-medium">
+                <div className="p-3 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 rounded-lg text-red-600 dark:text-red-400 text-xs font-medium">
                   {ratingError.error || ratingError.message || typeof ratingError === "string" ? ratingError : "Failed to submit rating"}
                 </div>
               )}
@@ -170,14 +170,14 @@ export default function RatingModal({ isOpen, onClose, appointment }) {
                   type="button"
                   onClick={onClose}
                   disabled={ratingLoading}
-                  className="flex-1 py-2.5 px-4 border border-gray-200 text-gray-700 font-semibold rounded-xl hover:bg-gray-50 transition-colors text-sm cursor-pointer"
+                  className="flex-1 py-2.5 px-4 border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 font-semibold rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors text-sm cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={ratingLoading}
-                  className="flex-1 py-2.5 px-4 bg-violet-700 text-white font-bold rounded-xl hover:bg-violet-800 transition-colors shadow-sm text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
+                  className="flex-1 py-2.5 px-4 bg-violet-700 hover:bg-violet-800 dark:bg-violet-600 dark:hover:bg-violet-700 text-white font-bold rounded-xl transition-colors shadow-sm text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
                 >
                   {ratingLoading ? (
                     <>

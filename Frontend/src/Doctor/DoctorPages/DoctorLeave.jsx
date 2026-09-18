@@ -46,22 +46,22 @@ const DoctorLeave = () => {
     <div className="max-w-5xl mx-auto px-4 py-4">
       {/* Page Header */}
       <div className="mb-8">
-        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">Leave & Availability Management</h1>
-        <p className="mt-1 text-sm text-gray-500">
+        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">Leave & Availability Management</h1>
+        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
           Mark dates when you are away. Patients will not be able to book consultations on your blocked days.
         </p>
       </div>
 
       {/* Notification Toast */}
       {successMessage && (
-        <div className="mb-6 p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl text-sm font-medium flex items-center justify-between shadow-xs animate-fade-in">
+        <div className="mb-6 p-4 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-900 text-emerald-800 dark:text-emerald-300 rounded-xl text-sm font-medium flex items-center justify-between shadow-xs animate-fade-in">
           <div className="flex items-center gap-2">
-            <span className="text-emerald-600 font-bold">✓</span>
+            <span className="text-emerald-600 dark:text-emerald-400 font-bold">✓</span>
             <span>{successMessage}</span>
           </div>
           <button
             onClick={() => setSuccessMessage("")}
-            className="text-emerald-700 hover:text-emerald-900 text-xs font-bold cursor-pointer"
+            className="text-emerald-700 dark:text-emerald-400 hover:text-emerald-900 dark:hover:text-emerald-200 text-xs font-bold cursor-pointer"
           >
             ✕
           </button>
@@ -69,7 +69,7 @@ const DoctorLeave = () => {
       )}
 
       {leaveError && (
-        <div className="mb-6 p-4 bg-red-50 border border-red-200 text-red-600 rounded-xl text-sm font-medium flex items-center gap-2">
+        <div className="mb-6 p-4 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900 text-red-600 dark:text-red-400 rounded-xl text-sm font-medium flex items-center gap-2">
           <span>⚠️</span>
           <span>{leaveError.error || leaveError.message || typeof leaveError === "string" ? leaveError : "Something went wrong"}</span>
         </div>
@@ -78,17 +78,17 @@ const DoctorLeave = () => {
       {/* Grid Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Left Column: Block a Date Card */}
-        <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-xs space-y-6">
-          <div className="border-b border-gray-100 pb-4">
-            <h2 className="text-lg font-bold text-gray-900">Block a New Date</h2>
-            <p className="text-xs text-gray-500 mt-0.5">
+        <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="border-b border-gray-100 dark:border-gray-800 pb-4">
+            <h2 className="text-lg font-bold text-gray-900 dark:text-white">Block a New Date</h2>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
               Select any upcoming day you wish to take off.
             </p>
           </div>
 
           <div className="space-y-4">
             <div>
-              <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-2">
                 Select Leave Date
               </label>
               <input
@@ -96,7 +96,7 @@ const DoctorLeave = () => {
                 value={selectedDate}
                 min={today}
                 onChange={(e) => setSelectedDate(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-gray-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-violet-700 focus:border-transparent transition-all"
+                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:outline-hidden focus:ring-2 focus:ring-violet-700 focus:border-transparent transition-all"
               />
             </div>
 
@@ -105,7 +105,7 @@ const DoctorLeave = () => {
               disabled={!selectedDate || leaveLoading}
               className={`w-full py-3 px-4 font-bold rounded-xl text-sm transition-all flex items-center justify-center gap-2 shadow-xs ${
                 !selectedDate || leaveLoading
-                  ? "bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed"
+                  ? "bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-600 border border-gray-200 dark:border-gray-700 cursor-not-allowed"
                   : "bg-violet-700 text-white hover:bg-violet-800 cursor-pointer"
               }`}
             >
@@ -120,37 +120,37 @@ const DoctorLeave = () => {
             </button>
           </div>
 
-          <div className="p-4 bg-violet-50/70 border border-violet-100 rounded-xl text-xs text-violet-800 space-y-1">
+          <div className="p-4 bg-violet-50/70 dark:bg-violet-950/40 border border-violet-100 dark:border-violet-900 rounded-xl text-xs text-violet-800 dark:text-violet-300 space-y-1">
             <p className="font-bold flex items-center gap-1.5">
               <span>💡</span> Patient Experience
             </p>
-            <p className="text-violet-700 leading-relaxed">
+            <p className="text-violet-700 dark:text-violet-400 leading-relaxed">
               When patients view your schedule on a blocked date, they will be notified that you are on leave and won't be able to book slots.
             </p>
           </div>
         </div>
 
         {/* Right Column: Currently Blocked Dates */}
-        <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-xs space-y-6">
-          <div className="border-b border-gray-100 pb-4 flex items-center justify-between">
+        <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="border-b border-gray-100 dark:border-gray-800 pb-4 flex items-center justify-between">
             <div>
-              <h2 className="text-lg font-bold text-gray-900">Your Scheduled Leaves</h2>
-              <p className="text-xs text-gray-500 mt-0.5">
+              <h2 className="text-lg font-bold text-gray-900 dark:text-white">Your Scheduled Leaves</h2>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
                 Dates when your appointment slots are currently closed.
               </p>
             </div>
-            <span className="px-2.5 py-1 bg-gray-100 text-gray-700 text-xs font-bold rounded-lg">
+            <span className="px-2.5 py-1 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-xs font-bold rounded-lg border border-gray-200 dark:border-gray-700">
               {sortedBlockedDates.length} Days
             </span>
           </div>
 
           {sortedBlockedDates.length === 0 ? (
             <div className="py-12 text-center">
-              <div className="w-14 h-14 bg-gray-50 text-gray-400 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-3">
+              <div className="w-14 h-14 bg-gray-50 dark:bg-gray-800 text-gray-400 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-3">
                 🗓️
               </div>
-              <h4 className="text-sm font-bold text-gray-800">No Leaves Scheduled</h4>
-              <p className="text-xs text-gray-400 mt-1 max-w-xs mx-auto">
+              <h4 className="text-sm font-bold text-gray-800 dark:text-gray-200">No Leaves Scheduled</h4>
+              <p className="text-xs text-gray-400 dark:text-gray-500 mt-1 max-w-xs mx-auto">
                 You are currently available for patient bookings on all standard working days.
               </p>
             </div>
@@ -159,22 +159,22 @@ const DoctorLeave = () => {
               {sortedBlockedDates.map((date) => (
                 <div
                   key={date}
-                  className="flex items-center justify-between p-3.5 bg-gray-50 border border-gray-200 rounded-xl hover:border-gray-300 transition-colors"
+                  className="flex items-center justify-between p-3.5 bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 rounded-xl hover:border-gray-300 dark:hover:border-gray-600 transition-colors"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="w-8 h-8 rounded-lg bg-red-100 text-red-600 text-sm font-bold flex items-center justify-center">
+                    <span className="w-8 h-8 rounded-lg bg-red-100 dark:bg-red-950/70 text-red-600 dark:text-red-400 text-sm font-bold flex items-center justify-center">
                       🔴
                     </span>
                     <div>
-                      <p className="text-sm font-bold text-gray-900">{date}</p>
-                      <span className="text-[11px] text-gray-400 font-medium">Slots Unavailable</span>
+                      <p className="text-sm font-bold text-gray-900 dark:text-white">{date}</p>
+                      <span className="text-[11px] text-gray-400 dark:text-gray-500 font-medium">Slots Unavailable</span>
                     </div>
                   </div>
 
                   <button
                     onClick={() => handleUnblockDate(date)}
                     disabled={leaveLoading}
-                    className="px-3 py-1.5 text-xs font-bold text-red-600 hover:text-red-700 hover:bg-red-50 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+                    className="px-3 py-1.5 text-xs font-bold text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 hover:bg-red-50 dark:hover:bg-red-950/50 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
                   >
                     {unblockingDate === date ? "Removing..." : "Remove"}
                   </button>
@@ -189,3 +189,4 @@ const DoctorLeave = () => {
 };
 
 export default DoctorLeave;
+

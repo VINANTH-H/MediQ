@@ -34,7 +34,7 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4">
+    <div className="min-h-screen bg-gray-100 dark:bg-gray-950 flex items-center justify-center px-4 transition-colors">
       <div className="w-full max-w-md">
 
         {/* Logo */}
@@ -42,16 +42,18 @@ const LoginPage = () => {
           <div className="w-12 h-12 rounded-2xl bg-violet-700 flex items-center justify-center text-white text-2xl font-bold shadow-md mx-auto">
             ♥
           </div>
-          <h1 className="mt-4 text-2xl font-bold text-gray-900">Welcome back</h1>
-          <p className="mt-1 text-gray-500 text-sm">Sign in to your MediQ account</p>
+          <h1 className="mt-4 text-2xl font-bold text-gray-900 dark:text-white">Welcome back</h1>
+          <p className="mt-1 text-gray-500 dark:text-gray-400 text-sm">
+            Sign in to your Medi<span className="text-violet-600 dark:text-violet-400 font-bold">Q</span> account
+          </p>
         </div>
 
         {/* Card */}
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
+        <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-800 p-8">
           <form onSubmit={handleSubmit} className="space-y-5">
 
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+              <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
                 Email Address
               </label>
               <input
@@ -61,12 +63,12 @@ const LoginPage = () => {
                 onChange={handleChange}
                 placeholder="you@example.com"
                 required
-                className="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-gray-900 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-violet-700 focus:border-transparent transition"
+                className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-lg text-gray-900 dark:text-white text-sm placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-violet-700 focus:border-transparent transition"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+              <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
                 Password
               </label>
               <input
@@ -76,12 +78,12 @@ const LoginPage = () => {
                 onChange={handleChange}
                 placeholder="Enter your password"
                 required
-                className="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-gray-900 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-violet-700 focus:border-transparent transition"
+                className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-lg text-gray-900 dark:text-white text-sm placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-violet-700 focus:border-transparent transition"
               />
             </div>
 
             {loginError && (
-              <div className="px-4 py-3 bg-red-50 border border-red-200 rounded-lg text-red-600 text-sm">
+              <div className="px-4 py-3 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 rounded-lg text-red-600 dark:text-red-400 text-sm">
                 {loginError.error || loginError.message || loginError}
               </div>
             )}
@@ -89,7 +91,7 @@ const LoginPage = () => {
             <button
               type="submit"
               disabled={loginLoading}
-              className="w-full py-2.5 bg-violet-700 text-white rounded-lg font-semibold hover:bg-violet-800 disabled:opacity-60 transition-colors shadow-sm mt-1"
+              className="w-full py-2.5 bg-violet-700 hover:bg-violet-800 dark:bg-violet-600 dark:hover:bg-violet-700 text-white rounded-lg font-semibold disabled:opacity-60 transition-colors shadow-sm mt-1 cursor-pointer"
             >
               {loginLoading ? "Signing in..." : "Sign In"}
             </button>
@@ -98,9 +100,9 @@ const LoginPage = () => {
         </div>
 
         {/* Footer links */}
-        <p className="text-center text-sm text-gray-500 mt-6">
+        <p className="text-center text-sm text-gray-500 dark:text-gray-400 mt-6">
           Don't have an account?{" "}
-          <Link to="/signup" className="text-violet-700 font-semibold hover:underline">
+          <Link to="/signup" className="text-violet-700 dark:text-violet-400 font-semibold hover:underline">
             Sign up
           </Link>
         </p>

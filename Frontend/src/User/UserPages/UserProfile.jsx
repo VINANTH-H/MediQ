@@ -125,30 +125,29 @@ const UserProfile = () => {
     <div className="max-w-4xl mx-auto px-4 py-8">
       {/* Page Header */}
       <div className="mb-8">
-        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">Patient Profile</h1>
-        <p className="mt-1 text-sm text-gray-500">
+        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">Patient Profile</h1>
+        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
           Manage your personal details, health vitals, and account password.
         </p>
       </div>
 
       {/* Profile Header Banner */}
-      <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-xs mb-8">
+      <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 overflow-hidden shadow-xs mb-8">
         <div className="h-28 bg-gradient-to-r from-violet-700 to-purple-800"></div>
         <div className="px-6 sm:px-8 pb-6 relative">
           {/* Avatar */}
-          <div className="w-24 h-24 rounded-2xl border-4 border-white bg-violet-100 text-violet-700 text-3xl font-black flex items-center justify-center shadow-md absolute -top-12">
+          <div className="w-24 h-24 rounded-2xl border-4 border-white dark:border-gray-900 bg-violet-100 dark:bg-violet-950/60 text-violet-700 dark:text-violet-400 text-3xl font-black flex items-center justify-center shadow-md absolute -top-12">
             {profile?.name ? profile.name.charAt(0).toUpperCase() : "U"}
           </div>
 
           <div className="pt-14 sm:pt-4 sm:ml-28 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-xl sm:text-2xl font-bold text-gray-900">
+                <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
                   {profile?.name || "Patient"}
                 </h2>
-               
               </div>
-              <p className="text-sm text-gray-500 mt-0.5">{profile?.email}</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">{profile?.email}</p>
             </div>
           </div>
         </div>
@@ -156,14 +155,14 @@ const UserProfile = () => {
 
       {/* Notifications */}
       {updateSuccess && (
-        <div className="mb-6 p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl text-sm font-medium flex items-center justify-between shadow-xs animate-fade-in">
+        <div className="mb-6 p-4 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 rounded-xl text-sm font-medium flex items-center justify-between shadow-xs animate-fade-in">
           <div className="flex items-center gap-2">
-            <span className="text-emerald-600 font-bold">✓</span>
+            <span className="text-emerald-600 dark:text-emerald-400 font-bold">✓</span>
             <span>Profile information updated successfully!</span>
           </div>
           <button
             onClick={() => dispatch(resetUpdateState())}
-            className="text-emerald-700 hover:text-emerald-900 text-xs font-bold cursor-pointer"
+            className="text-emerald-700 dark:text-emerald-400 hover:text-emerald-900 dark:hover:text-emerald-200 text-xs font-bold cursor-pointer"
           >
             ✕
           </button>
@@ -171,31 +170,31 @@ const UserProfile = () => {
       )}
 
       {error && (
-        <div className="mb-6 p-4 bg-red-50 border border-red-200 text-red-600 rounded-xl text-sm font-medium flex items-center gap-2">
+        <div className="mb-6 p-4 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 rounded-xl text-sm font-medium flex items-center gap-2">
           <span>⚠️</span>
           <span>{error.error || error.message || "Failed to load profile"}</span>
         </div>
       )}
 
       {updateError && (
-        <div className="mb-6 p-4 bg-red-50 border border-red-200 text-red-600 rounded-xl text-sm font-medium flex items-center gap-2">
+        <div className="mb-6 p-4 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 rounded-xl text-sm font-medium flex items-center gap-2">
           <span>⚠️</span>
           <span>{updateError.error || updateError.message || "Failed to update profile"}</span>
         </div>
       )}
 
       {passwordError && (
-        <div className="mb-6 p-4 bg-red-50 border border-red-200 text-red-600 rounded-xl text-sm font-medium flex items-center gap-2">
+        <div className="mb-6 p-4 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 rounded-xl text-sm font-medium flex items-center gap-2">
           <span>⚠️</span>
           <span>{passwordError}</span>
         </div>
       )}
 
       {/* Unified Personal, Medical & Password Details Form */}
-      <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-xs">
-        <div className="border-b border-gray-100 pb-4 mb-6">
-          <h3 className="text-lg font-bold text-gray-900">Personal & Medical Details</h3>
-          <p className="text-xs text-gray-500 mt-0.5">
+      <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-6 sm:p-8 shadow-xs">
+        <div className="border-b border-gray-100 dark:border-gray-800 pb-4 mb-6">
+          <h3 className="text-lg font-bold text-gray-900 dark:text-white">Personal & Medical Details</h3>
+          <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
             Update your profile details and health information.
           </p>
         </div>
@@ -204,7 +203,7 @@ const UserProfile = () => {
           {/* Full Name & Email */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
-              <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-2">
                 Full Name
               </label>
               <input
@@ -214,19 +213,19 @@ const UserProfile = () => {
                 onChange={handleChange}
                 required
                 placeholder="John Doe"
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-gray-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-violet-700 focus:border-transparent transition-all"
+                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 text-sm focus:outline-hidden focus:ring-2 focus:ring-violet-700 focus:border-transparent transition-all"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">
-                Email Address <span className="text-gray-400 font-normal lowercase">(read-only)</span>
+              <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-2">
+                Email Address <span className="text-gray-400 dark:text-gray-500 font-normal lowercase">(read-only)</span>
               </label>
               <input
                 type="email"
                 value={profile?.email || ""}
                 disabled
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-100 bg-gray-50 text-gray-500 text-sm cursor-not-allowed"
+                className="w-full px-4 py-2.5 rounded-xl border border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50 text-gray-500 dark:text-gray-400 text-sm cursor-not-allowed"
               />
             </div>
           </div>
@@ -234,7 +233,7 @@ const UserProfile = () => {
           {/* Phone & Age */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
-              <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-2">
                 Phone Number
               </label>
               <input
@@ -244,12 +243,12 @@ const UserProfile = () => {
                 onChange={handleChange}
                 required
                 placeholder="9876543210"
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-gray-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-violet-700 focus:border-transparent transition-all"
+                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 text-sm focus:outline-hidden focus:ring-2 focus:ring-violet-700 focus:border-transparent transition-all"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-2">
                 Age (Years)
               </label>
               <input
@@ -260,14 +259,14 @@ const UserProfile = () => {
                 min="1"
                 max="120"
                 placeholder="e.g. 28"
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-gray-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-violet-700 focus:border-transparent transition-all"
+                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 text-sm focus:outline-hidden focus:ring-2 focus:ring-violet-700 focus:border-transparent transition-all"
               />
             </div>
           </div>
 
           {/* Gender */}
           <div>
-            <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-2">
               Gender
             </label>
             <div className="flex flex-wrap gap-2">
@@ -278,8 +277,8 @@ const UserProfile = () => {
                   onClick={() => setFormData({ ...formData, gender: g })}
                   className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                     formData.gender === g
-                      ? "bg-violet-700 text-white shadow-xs"
-                      : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                      ? "bg-violet-700 dark:bg-violet-600 text-white shadow-xs"
+                      : "bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700"
                   }`}
                 >
                   {g}
@@ -290,7 +289,7 @@ const UserProfile = () => {
 
           {/* Blood Group */}
           <div>
-            <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-2">
               Blood Group
             </label>
             <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
@@ -301,8 +300,8 @@ const UserProfile = () => {
                   onClick={() => setFormData({ ...formData, bloodGroup: bg })}
                   className={`py-2 rounded-xl text-xs font-bold transition-all text-center cursor-pointer ${
                     formData.bloodGroup === bg
-                      ? "bg-red-600 text-white shadow-xs"
-                      : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                      ? "bg-red-600 dark:bg-red-600 text-white shadow-xs"
+                      : "bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700"
                   }`}
                 >
                   {bg}
@@ -311,18 +310,18 @@ const UserProfile = () => {
             </div>
           </div>
 
-          {/* Password Change Section (Directly within Personal & Medical details) */}
-          <div className="pt-6 border-t border-gray-100">
+          {/* Password Change Section */}
+          <div className="pt-6 border-t border-gray-100 dark:border-gray-800">
             <div className="mb-4">
-              <h4 className="text-sm font-bold text-gray-900">Change Password (Optional)</h4>
-              <p className="text-xs text-gray-500">
+              <h4 className="text-sm font-bold text-gray-900 dark:text-white">Change Password (Optional)</h4>
+              <p className="text-xs text-gray-500 dark:text-gray-400">
                 Leave blank if you do not wish to change your password.
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1">
+                <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
                   Current Password
                 </label>
                 <input
@@ -331,12 +330,12 @@ const UserProfile = () => {
                   value={formData.oldPassword}
                   onChange={handleChange}
                   placeholder="Enter current password"
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-gray-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-violet-700 focus:border-transparent transition-all"
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 text-sm focus:outline-hidden focus:ring-2 focus:ring-violet-700 focus:border-transparent transition-all"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1">
+                <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
                   New Password
                 </label>
                 <input
@@ -345,15 +344,15 @@ const UserProfile = () => {
                   value={formData.newPassword}
                   onChange={handleChange}
                   placeholder="Enter new password (min. 6 characters)"
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-gray-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-violet-700 focus:border-transparent transition-all"
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 text-sm focus:outline-hidden focus:ring-2 focus:ring-violet-700 focus:border-transparent transition-all"
                 />
               </div>
             </div>
           </div>
 
           {/* Submit Button */}
-          <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
-            <p className="text-xs text-gray-400">
+          <div className="pt-4 border-t border-gray-100 dark:border-gray-800 flex items-center justify-between">
+            <p className="text-xs text-gray-400 dark:text-gray-500">
               {isFormChanged() ? "• Unsaved changes detected" : "All changes saved"}
             </p>
 
@@ -362,8 +361,8 @@ const UserProfile = () => {
               disabled={!isFormChanged() || updateLoading}
               className={`px-6 py-2.5 font-bold rounded-xl text-sm transition-all flex items-center gap-2 shadow-xs ${
                 !isFormChanged() || updateLoading
-                  ? "bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed"
-                  : "bg-violet-700 text-white hover:bg-violet-800 cursor-pointer hover:shadow-sm"
+                  ? "bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-500 border border-gray-200 dark:border-gray-700 cursor-not-allowed"
+                  : "bg-violet-700 hover:bg-violet-800 dark:bg-violet-600 dark:hover:bg-violet-700 text-white cursor-pointer hover:shadow-sm"
               }`}
             >
               {updateLoading ? (

@@ -76,8 +76,8 @@ const DoctorDashboard = () => {
     <div className="max-w-6xl mx-auto px-4 py-4 space-y-8">
       {/* Page Header */}
       <div>
-        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">Doctor Dashboard</h1>
-        <p className="mt-1 text-sm text-gray-500">
+        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">Doctor Dashboard</h1>
+        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
           Welcome back. Here is your overview and patient appointment schedule.
         </p>
       </div>
@@ -90,55 +90,55 @@ const DoctorDashboard = () => {
             value: activeTodaysAppointments.length,
             icon: "📅",
             subtext: `${todaysAppointments.length} total today`,
-            color: "text-violet-700",
-            bg: "bg-violet-50/60",
+            color: "text-violet-700 dark:text-violet-400",
+            bg: "bg-violet-50/60 dark:bg-violet-950/60",
           },
           {
             label: "Upcoming Consultations",
             value: upcomingAppointments.length,
             icon: "🗓️",
             subtext: "Future bookings",
-            color: "text-blue-600",
-            bg: "bg-blue-50/60",
+            color: "text-blue-600 dark:text-blue-400",
+            bg: "bg-blue-50/60 dark:bg-blue-950/60",
           },
           {
             label: "Total Patients Treated",
             value: uniquePatients.size,
             icon: "👥",
             subtext: "Unique patients",
-            color: "text-emerald-600",
-            bg: "bg-emerald-50/60",
+            color: "text-emerald-600 dark:text-emerald-400",
+            bg: "bg-emerald-50/60 dark:bg-emerald-950/60",
           },
         ].map(({ label, value, icon, subtext, color, bg }) => (
           <div
             key={label}
-            className="bg-white rounded-2xl border border-gray-200 p-6 shadow-xs hover:shadow-sm transition-all"
+            className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-6 shadow-xs hover:shadow-sm transition-all"
           >
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">{label}</span>
+              <span className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider">{label}</span>
               <div className={`w-10 h-10 rounded-xl ${bg} flex items-center justify-center text-lg`}>
                 {icon}
               </div>
             </div>
             <p className={`text-3xl font-black mt-3 ${color}`}>{value}</p>
-            <p className="text-xs text-gray-400 mt-1">{subtext}</p>
+            <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">{subtext}</p>
           </div>
         ))}
       </div>
 
       {/* Appointments Table Card */}
-      <div className="bg-white rounded-2xl border border-gray-200 shadow-xs overflow-hidden">
+      <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-xs overflow-hidden">
         {/* Table Header with Tabs */}
-        <div className="px-6 py-4 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="px-6 py-4 border-b border-gray-100 dark:border-gray-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 className="text-base font-bold text-gray-900">Patient Appointments</h2>
-            <p className="text-xs text-gray-500 mt-0.5">
+            <h2 className="text-base font-bold text-gray-900 dark:text-white">Patient Appointments</h2>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
               Manage patient consultations, mark attendance, and review symptoms.
             </p>
           </div>
 
           {/* View Filter Tabs */}
-          <div className="flex items-center bg-gray-100 p-1 rounded-xl">
+          <div className="flex items-center bg-gray-100 dark:bg-gray-800 p-1 rounded-xl">
             {[
               { id: "today", label: `Today (${todaysAppointments.length})` },
               { id: "upcoming", label: `Upcoming (${upcomingAppointments.length})` },
@@ -149,8 +149,8 @@ const DoctorDashboard = () => {
                 onClick={() => setViewTab(tab.id)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                   viewTab === tab.id
-                    ? "bg-white text-violet-700 shadow-xs"
-                    : "text-gray-500 hover:text-gray-900"
+                    ? "bg-white dark:bg-gray-700 text-violet-700 dark:text-violet-300 shadow-xs"
+                    : "text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
                 }`}
               >
                 {tab.label}
@@ -163,7 +163,7 @@ const DoctorDashboard = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="bg-gray-50/75 text-gray-500 text-xs font-bold uppercase tracking-wider border-b border-gray-100">
+              <tr className="bg-gray-50/75 dark:bg-gray-800/50 text-gray-500 dark:text-gray-400 text-xs font-bold uppercase tracking-wider border-b border-gray-100 dark:border-gray-800">
                 <th className="px-6 py-3.5">Schedule</th>
                 <th className="px-6 py-3.5">Patient Details</th>
                 <th className="px-6 py-3.5">Age / Gender</th>
@@ -172,15 +172,15 @@ const DoctorDashboard = () => {
                 <th className="px-6 py-3.5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
               {displayedAppointments.length === 0 ? (
                 <tr>
-                  <td colSpan="6" className="px-6 py-16 text-center text-gray-400">
-                    <div className="w-12 h-12 bg-gray-50 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-2">
+                  <td colSpan="6" className="px-6 py-16 text-center text-gray-400 dark:text-gray-500">
+                    <div className="w-12 h-12 bg-gray-50 dark:bg-gray-800 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-2">
                       📅
                     </div>
-                    <p className="text-sm font-semibold text-gray-600">No appointments found in this view.</p>
-                    <p className="text-xs text-gray-400 mt-0.5">Your schedule is currently clear.</p>
+                    <p className="text-sm font-semibold text-gray-600 dark:text-gray-300">No appointments found in this view.</p>
+                    <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">Your schedule is currently clear.</p>
                   </td>
                 </tr>
               ) : (
@@ -188,67 +188,67 @@ const DoctorDashboard = () => {
                   const isToday = appointment.date === today;
 
                   return (
-                    <tr key={appointment._id} className="hover:bg-gray-50/70 transition-colors">
+                    <tr key={appointment._id} className="hover:bg-gray-50/70 dark:hover:bg-gray-800/40 transition-colors">
                       {/* Schedule */}
-                      <td className="px-6 py-4 font-medium text-gray-900">
+                      <td className="px-6 py-4 font-medium text-gray-900 dark:text-white">
                         <div className="flex items-center gap-2">
-                          <span className="font-bold text-gray-900">{appointment.timeSlot}</span>
+                          <span className="font-bold text-gray-900 dark:text-white">{appointment.timeSlot}</span>
                         </div>
-                        <span className={`text-xs ${isToday ? "text-violet-700 font-semibold" : "text-gray-400"}`}>
+                        <span className={`text-xs ${isToday ? "text-violet-700 dark:text-violet-400 font-semibold" : "text-gray-400 dark:text-gray-500"}`}>
                           {isToday ? "Today" : appointment.date}
                         </span>
                       </td>
 
                       {/* Patient Name & Contact */}
                       <td className="px-6 py-4">
-                        <p className="font-bold text-gray-900">{appointment.patient?.name || "Patient"}</p>
-                        <p className="text-xs text-gray-400 mt-0.5">{appointment.patient?.email || appointment.patient?.phno || ""}</p>
+                        <p className="font-bold text-gray-900 dark:text-white">{appointment.patient?.name || "Patient"}</p>
+                        <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">{appointment.patient?.email || appointment.patient?.phno || ""}</p>
                       </td>
 
                       {/* Age & Gender */}
-                      <td className="px-6 py-4 text-gray-600 text-xs font-medium">
+                      <td className="px-6 py-4 text-gray-600 dark:text-gray-300 text-xs font-medium">
                         {appointment.patient?.age && appointment.patient?.gender ? (
-                          <span className="px-2.5 py-1 bg-gray-100 rounded-lg text-gray-700">
+                          <span className="px-2.5 py-1 bg-gray-100 dark:bg-gray-800 rounded-lg text-gray-700 dark:text-gray-300">
                             {appointment.patient.age}Y • {appointment.patient.gender}
                           </span>
                         ) : appointment.patient?.age ? (
-                          <span className="px-2.5 py-1 bg-gray-100 rounded-lg text-gray-700">
+                          <span className="px-2.5 py-1 bg-gray-100 dark:bg-gray-800 rounded-lg text-gray-700 dark:text-gray-300">
                             {appointment.patient.age}Y
                           </span>
                         ) : appointment.patient?.gender ? (
-                          <span className="px-2.5 py-1 bg-gray-100 rounded-lg text-gray-700">
+                          <span className="px-2.5 py-1 bg-gray-100 dark:bg-gray-800 rounded-lg text-gray-700 dark:text-gray-300">
                             {appointment.patient.gender}
                           </span>
                         ) : (
-                          <span className="text-gray-400 italic">Not specified</span>
+                          <span className="text-gray-400 dark:text-gray-500 italic">Not specified</span>
                         )}
                       </td>
 
                       {/* Symptoms */}
-                      <td className="px-6 py-4 text-gray-600 text-xs max-w-xs">
+                      <td className="px-6 py-4 text-gray-600 dark:text-gray-300 text-xs max-w-xs">
                         {appointment.symptoms ? (
-                          <span className="line-clamp-2 italic text-gray-700">"{appointment.symptoms}"</span>
+                          <span className="line-clamp-2 italic text-gray-700 dark:text-gray-300">"{appointment.symptoms}"</span>
                         ) : (
-                          <span className="text-gray-400">—</span>
+                          <span className="text-gray-400 dark:text-gray-500">—</span>
                         )}
                       </td>
 
                       {/* Status Badge */}
                       <td className="px-6 py-4">
                         {appointment.status === "completed" && (
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900">
                             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                             Completed
                           </span>
                         )}
                         {appointment.status === "cancelled" && (
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-50 text-red-600 border border-red-200">
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-50 dark:bg-red-950/60 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900">
                             <span className="w-1.5 h-1.5 rounded-full bg-red-500"></span>
                             Cancelled
                           </span>
                         )}
                         {appointment.status === "scheduled" && (
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-violet-50 text-violet-700 border border-violet-200">
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-900">
                             <span className="w-1.5 h-1.5 rounded-full bg-violet-600"></span>
                             Scheduled
                           </span>
@@ -262,20 +262,20 @@ const DoctorDashboard = () => {
                             <button
                               onClick={() => handleComplete(appointment._id)}
                               disabled={completingId === appointment._id}
-                              className="px-3 py-1.5 text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-lg transition-colors cursor-pointer border border-emerald-200 shadow-2xs disabled:opacity-50"
+                              className="px-3 py-1.5 text-xs font-bold bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 rounded-lg transition-colors cursor-pointer border border-emerald-200 dark:border-emerald-800 shadow-2xs disabled:opacity-50"
                             >
                               {completingId === appointment._id ? "Completing..." : "✓ Complete"}
                             </button>
                             <button
                               onClick={() => handleCancel(appointment._id)}
                               disabled={cancellingId === appointment._id}
-                              className="px-2.5 py-1.5 text-xs font-bold text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+                              className="px-2.5 py-1.5 text-xs font-bold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/60 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
                             >
                               {cancellingId === appointment._id ? "..." : "Cancel"}
                             </button>
                           </div>
                         ) : (
-                          <span className="text-xs text-gray-400 font-medium">—</span>
+                          <span className="text-xs text-gray-400 dark:text-gray-500 font-medium">—</span>
                         )}
                       </td>
                     </tr>

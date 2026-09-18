@@ -34,13 +34,13 @@ function MessageList({ messages, isLoading }) {
               {isUser ? "You" : "AI"}
             </div>
 
-            {/* Bubble Container */}
+              {/* Bubble Container */}
             <div className={`flex flex-col ${isUser ? "items-end" : "items-start"} max-w-[85%] sm:max-w-[75%]`}>
               <div
                 className={`px-4 py-3 text-sm leading-relaxed ${
                   isUser
                     ? "bg-violet-700 text-white rounded-2xl rounded-tr-xs shadow-xs font-medium"
-                    : "bg-white border border-gray-200 text-gray-800 rounded-2xl rounded-tl-xs shadow-xs"
+                    : "bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 text-gray-800 dark:text-gray-100 rounded-2xl rounded-tl-xs shadow-xs"
                 }`}
               >
                 <p className="whitespace-pre-wrap">{message.text}</p>
@@ -70,11 +70,11 @@ function MessageList({ messages, isLoading }) {
             AI
           </div>
 
-          <div className="bg-white border border-gray-200 rounded-2xl rounded-tl-xs px-5 py-4 shadow-xs flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-violet-600 animate-bounce [animation-delay:-0.3s]"></span>
-            <span className="w-2 h-2 rounded-full bg-violet-600 animate-bounce [animation-delay:-0.15s]"></span>
-            <span className="w-2 h-2 rounded-full bg-violet-600 animate-bounce"></span>
-            <span className="text-xs text-gray-400 font-medium ml-2">MediQ AI is thinking...</span>
+          <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl rounded-tl-xs px-5 py-4 shadow-xs flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-violet-600 dark:bg-violet-400 animate-bounce [animation-delay:-0.3s]"></span>
+            <span className="w-2 h-2 rounded-full bg-violet-600 dark:bg-violet-400 animate-bounce [animation-delay:-0.15s]"></span>
+            <span className="w-2 h-2 rounded-full bg-violet-600 dark:bg-violet-400 animate-bounce"></span>
+            <span className="text-xs text-gray-400 dark:text-gray-500 font-medium ml-2">MediQ AI is thinking...</span>
           </div>
         </div>
       )}

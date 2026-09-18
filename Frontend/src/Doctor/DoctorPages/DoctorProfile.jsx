@@ -154,39 +154,39 @@ export default function DoctorProfile() {
     <div className="max-w-4xl mx-auto px-4 py-4">
       {/* Page Header */}
       <div className="mb-8">
-        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">Doctor Profile</h1>
-        <p className="mt-1 text-sm text-gray-500">
+        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">Doctor Profile</h1>
+        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
           Manage your clinic information, consultation fees, and working hours.
         </p>
       </div>
 
       {/* Profile Header Banner */}
-      <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-xs mb-8">
+      <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 overflow-hidden shadow-xs mb-8">
         <div className="h-28 bg-gradient-to-r from-violet-700 to-purple-800"></div>
         <div className="px-6 sm:px-8 pb-6 relative">
           {/* Avatar */}
-          <div className="w-24 h-24 rounded-2xl border-4 border-white bg-violet-100 text-violet-700 text-3xl font-black flex items-center justify-center shadow-md absolute -top-12">
+          <div className="w-24 h-24 rounded-2xl border-4 border-white dark:border-gray-900 bg-violet-100 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300 text-3xl font-black flex items-center justify-center shadow-md absolute -top-12">
             {doctor?.name ? doctor.name.charAt(0).toUpperCase() : "👨‍⚕️"}
           </div>
 
           <div className="pt-14 sm:pt-4 sm:ml-28 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-xl sm:text-2xl font-bold text-gray-900">{doctorName}</h2>
-                <span className="px-2.5 py-0.5 bg-violet-50 text-violet-700 text-xs font-bold rounded-full border border-violet-200">
+                <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">{doctorName}</h2>
+                <span className="px-2.5 py-0.5 bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 text-xs font-bold rounded-full border border-violet-200 dark:border-violet-900">
                   {doctor?.specialization || "Doctor"}
                 </span>
               </div>
-              <p className="text-sm text-gray-500 mt-0.5">{doctor?.email}</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">{doctor?.email}</p>
             </div>
 
             {/* Rating badge */}
             <div className="flex items-center gap-2">
-              <div className="bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-xs">
+              <div className="bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-900 px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-xs">
                 <span className="text-amber-500 font-bold">★</span>
-                <span className="text-sm font-bold text-amber-800">{doctor?.rating || 4.5}</span>
+                <span className="text-sm font-bold text-amber-800 dark:text-amber-300">{doctor?.rating || 4.5}</span>
                 {doctor?.totalReviews > 0 && (
-                  <span className="text-xs text-amber-600 font-medium">({doctor.totalReviews} reviews)</span>
+                  <span className="text-xs text-amber-600 dark:text-amber-400 font-medium">({doctor.totalReviews} reviews)</span>
                 )}
               </div>
             </div>
@@ -196,14 +196,14 @@ export default function DoctorProfile() {
 
       {/* Notifications */}
       {successMessage && (
-        <div className="mb-6 p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl text-sm font-medium flex items-center justify-between shadow-xs animate-fade-in">
+        <div className="mb-6 p-4 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-900 text-emerald-800 dark:text-emerald-300 rounded-xl text-sm font-medium flex items-center justify-between shadow-xs animate-fade-in">
           <div className="flex items-center gap-2">
-            <span className="text-emerald-600 font-bold">✓</span>
+            <span className="text-emerald-600 dark:text-emerald-400 font-bold">✓</span>
             <span>{successMessage}</span>
           </div>
           <button
             onClick={() => setSuccessMessage("")}
-            className="text-emerald-700 hover:text-emerald-900 text-xs font-bold cursor-pointer"
+            className="text-emerald-700 dark:text-emerald-400 hover:text-emerald-900 dark:hover:text-emerald-200 text-xs font-bold cursor-pointer"
           >
             ✕
           </button>
@@ -211,21 +211,21 @@ export default function DoctorProfile() {
       )}
 
       {error && (
-        <div className="mb-6 p-4 bg-red-50 border border-red-200 text-red-600 rounded-xl text-sm font-medium flex items-center gap-2">
+        <div className="mb-6 p-4 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900 text-red-600 dark:text-red-400 rounded-xl text-sm font-medium flex items-center gap-2">
           <span>⚠️</span>
           <span>{error}</span>
         </div>
       )}
 
       {/* Form Card */}
-      <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-xs">
+      <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-6 sm:p-8 shadow-xs">
         <form onSubmit={handleSave} className="space-y-6">
           {/* Section 1: Basic Information */}
-          <div className="border-b border-gray-100 pb-6">
-            <h3 className="text-base font-bold text-gray-900 mb-4">Doctor Information</h3>
+          <div className="border-b border-gray-100 dark:border-gray-800 pb-6">
+            <h3 className="text-base font-bold text-gray-900 dark:text-white mb-4">Doctor Information</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-2">
                   Full Name
                 </label>
                 <input
@@ -235,24 +235,24 @@ export default function DoctorProfile() {
                   onChange={handleChange}
                   required
                   placeholder="Dr. John Doe"
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-gray-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-violet-700 focus:border-transparent transition-all"
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:outline-hidden focus:ring-2 focus:ring-violet-700 focus:border-transparent transition-all placeholder-gray-400 dark:placeholder-gray-500"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-2">
                   Email Address <span className="text-gray-400 font-normal lowercase">(read-only)</span>
                 </label>
                 <input
                   type="email"
                   value={formData.email}
                   disabled
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-100 bg-gray-50 text-gray-500 text-sm cursor-not-allowed"
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50 text-gray-500 dark:text-gray-400 text-sm cursor-not-allowed"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-2">
                   Specialization
                 </label>
                 <input
@@ -262,12 +262,12 @@ export default function DoctorProfile() {
                   onChange={handleChange}
                   required
                   placeholder="e.g. Cardiologist"
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-gray-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-violet-700 focus:border-transparent transition-all"
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:outline-hidden focus:ring-2 focus:ring-violet-700 focus:border-transparent transition-all placeholder-gray-400 dark:placeholder-gray-500"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-2">
                   Contact Phone
                 </label>
                 <input
@@ -276,18 +276,18 @@ export default function DoctorProfile() {
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder="9876543210"
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-gray-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-violet-700 focus:border-transparent transition-all"
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:outline-hidden focus:ring-2 focus:ring-violet-700 focus:border-transparent transition-all placeholder-gray-400 dark:placeholder-gray-500"
                 />
               </div>
             </div>
           </div>
 
           {/* Section 2: Hospital & Practice Details */}
-          <div className="border-b border-gray-100 pb-6">
-            <h3 className="text-base font-bold text-gray-900 mb-4">Clinic & Practice Details</h3>
+          <div className="border-b border-gray-100 dark:border-gray-800 pb-6">
+            <h3 className="text-base font-bold text-gray-900 dark:text-white mb-4">Clinic & Practice Details</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-2">
                   Hospital / Clinic Name
                 </label>
                 <input
@@ -296,12 +296,12 @@ export default function DoctorProfile() {
                   value={formData.hospital}
                   onChange={handleChange}
                   placeholder="City Health Hospital"
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-gray-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-violet-700 focus:border-transparent transition-all"
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:outline-hidden focus:ring-2 focus:ring-violet-700 focus:border-transparent transition-all placeholder-gray-400 dark:placeholder-gray-500"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-2">
                   Experience (Years)
                 </label>
                 <input
@@ -311,12 +311,12 @@ export default function DoctorProfile() {
                   onChange={handleChange}
                   min="0"
                   placeholder="10"
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-gray-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-violet-700 focus:border-transparent transition-all"
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:outline-hidden focus:ring-2 focus:ring-violet-700 focus:border-transparent transition-all placeholder-gray-400 dark:placeholder-gray-500"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-2">
                   Consultation Fee (₹)
                 </label>
                 <input
@@ -327,12 +327,12 @@ export default function DoctorProfile() {
                   min="0"
                   required
                   placeholder="500"
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-gray-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-violet-700 focus:border-transparent transition-all"
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:outline-hidden focus:ring-2 focus:ring-violet-700 focus:border-transparent transition-all placeholder-gray-400 dark:placeholder-gray-500"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-2">
                   Clinic Address
                 </label>
                 <input
@@ -341,18 +341,18 @@ export default function DoctorProfile() {
                   value={formData.address}
                   onChange={handleChange}
                   placeholder="Main Wing, Hospital Road"
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-gray-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-violet-700 focus:border-transparent transition-all"
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:outline-hidden focus:ring-2 focus:ring-violet-700 focus:border-transparent transition-all placeholder-gray-400 dark:placeholder-gray-500"
                 />
               </div>
             </div>
           </div>
 
           {/* Section 3: Biography, Languages & Working Hours */}
-          <div className="border-b border-gray-100 pb-6 space-y-5">
-            <h3 className="text-base font-bold text-gray-900">Bio, Languages & Availability</h3>
+          <div className="border-b border-gray-100 dark:border-gray-800 pb-6 space-y-5">
+            <h3 className="text-base font-bold text-gray-900 dark:text-white">Bio, Languages & Availability</h3>
 
             <div>
-              <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-2">
                 About / Biography
               </label>
               <textarea
@@ -361,13 +361,13 @@ export default function DoctorProfile() {
                 value={formData.bio}
                 onChange={handleChange}
                 placeholder="Share your medical background, specializations, and patient care philosophy..."
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 text-gray-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-violet-700 focus:border-transparent transition-all resize-none"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:outline-hidden focus:ring-2 focus:ring-violet-700 focus:border-transparent transition-all resize-none placeholder-gray-400 dark:placeholder-gray-500"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-2">
                   Languages Spoken <span className="text-gray-400 font-normal lowercase">(comma separated)</span>
                 </label>
                 <input
@@ -376,12 +376,12 @@ export default function DoctorProfile() {
                   value={formData.languages}
                   onChange={handleChange}
                   placeholder="English, Hindi, Kannada"
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-gray-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-violet-700 focus:border-transparent transition-all"
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:outline-hidden focus:ring-2 focus:ring-violet-700 focus:border-transparent transition-all placeholder-gray-400 dark:placeholder-gray-500"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-2">
                   Working Hours / Slots <span className="text-gray-400 font-normal lowercase">(e.g. 09:00-12:00, 14:00-18:00)</span>
                 </label>
                 <input
@@ -390,7 +390,7 @@ export default function DoctorProfile() {
                   value={formData.availableTime}
                   onChange={handleChange}
                   placeholder="09:00-12:00, 14:00-18:00"
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-gray-900 text-sm focus:outline-hidden focus:ring-2 focus:ring-violet-700 focus:border-transparent transition-all"
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:outline-hidden focus:ring-2 focus:ring-violet-700 focus:border-transparent transition-all placeholder-gray-400 dark:placeholder-gray-500"
                 />
               </div>
             </div>
@@ -398,7 +398,7 @@ export default function DoctorProfile() {
 
           {/* Submit Button */}
           <div className="pt-2 flex items-center justify-between">
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-gray-400 dark:text-gray-500">
               {isFormChanged() ? "• Unsaved changes detected" : "All changes saved"}
             </p>
 
@@ -407,7 +407,7 @@ export default function DoctorProfile() {
               disabled={!isFormChanged() || saving}
               className={`px-6 py-2.5 font-bold rounded-xl text-sm transition-all flex items-center gap-2 shadow-xs ${
                 !isFormChanged() || saving
-                  ? "bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed"
+                  ? "bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-600 border border-gray-200 dark:border-gray-700 cursor-not-allowed"
                   : "bg-violet-700 text-white hover:bg-violet-800 cursor-pointer hover:shadow-sm"
               }`}
             >

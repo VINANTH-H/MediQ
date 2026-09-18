@@ -67,15 +67,15 @@ export default function ChatPage() {
   };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-2rem)] bg-gray-50 max-w-5xl mx-auto rounded-2xl border border-gray-200 overflow-hidden shadow-xs">
+    <div className="flex flex-col h-[calc(100vh-2rem)] bg-gray-50 dark:bg-gray-950 max-w-5xl mx-auto rounded-2xl border border-gray-200 dark:border-gray-800 overflow-hidden shadow-xs transition-colors duration-150">
       {/* Chat Header */}
-      <div className="px-6 py-4 bg-white border-b border-gray-100 flex items-center justify-between">
+      <div className="px-6 py-4 bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-violet-700 to-purple-800 flex items-center justify-center text-white font-bold shadow-xs">
             AI
           </div>
           <div>
-            <h2 className="text-base font-bold text-gray-900">MediQ Health Assistant</h2>
+            <h2 className="text-base font-bold text-gray-900 dark:text-white">MediQ Health Assistant</h2>
           </div>
         </div>
       </div>
