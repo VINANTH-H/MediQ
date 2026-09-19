@@ -1,5 +1,4 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import axios from "axios";
 import api from "../api/axios";
 
 const initialState = {
@@ -35,8 +34,8 @@ export const loginUser = createAsyncThunk(
     "auth/loginUser",
     async ({ email, password }, thunkAPI) => {
         try {
-            const response = await axios.post(
-                "http://localhost:5000/api/users/login",
+            const response = await api.post(
+                "/users/login",
                 { email, password }
             );
             return response.data;
@@ -53,8 +52,8 @@ export const registerUser = createAsyncThunk(
     "auth/registerUser",
     async ({ name, email, password, phno, age, gender, bloodGroup }, thunkAPI) => {
         try {
-            const response = await axios.post(
-                "http://localhost:5000/api/users/register",
+            const response = await api.post(
+                "/users/register",
                 {
                     name,
                     email,
@@ -79,8 +78,8 @@ export const registerDoctor = createAsyncThunk(
     "auth/registerDoctor",
     async (doctorData, thunkAPI) => {
         try {
-            const response = await axios.post(
-                "http://localhost:5000/api/doctors/register",
+            const response = await api.post(
+                "/doctors/register",
                 doctorData
             );
             return response.data;
