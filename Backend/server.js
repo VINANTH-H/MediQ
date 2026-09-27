@@ -37,6 +37,11 @@ app.use('/api/reviews', reviewRoutes);
 import paymentRoutes from './routes/paymentRoutes.js';
 app.use('/api/payments', paymentRoutes);
 
+// to keep my server awake
+app.get('/health', (req, res) => {
+    res.status(200).send('MediQ Backend is Active & Awake!');
+});
+
 
 
 const PORT = process.env.PORT || 5000;
