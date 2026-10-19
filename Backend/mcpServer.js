@@ -1,5 +1,7 @@
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprotocol/sdk/types.js';
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
@@ -31,11 +33,11 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
         tools: [
             {
                 name: 'search_doctors',
-                description: 'Search for available doctors by specialty, date, and time slot',
+                description: 'Search for available doctors by specialty, date, and time slot. Use this when the user is ready to see a list of doctors.',
                 inputSchema: {
                     type: 'object',
                     properties: {
-                        specialty: { type: 'string', description: 'The medical specialty required (e.g. Cardiologist)' },
+                        specialty: { type: 'string', description: 'The medical specialty required (e.g. General Physician)' },
                         date: { type: 'string', description: 'The date for the appointment in YYYY-MM-DD format' },
                         time: { type: 'string', description: 'The 1-hour time slot (e.g. 10:00-11:00)' }
                     }
@@ -55,7 +57,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
             },
             {
                 name: 'determine_specialty',
-                description: 'Map a patient symptom to the correct medical specialty',
+                description: 'Map a patient symptom to the correct medical specialty using RAG vector search',
                 inputSchema: {
                     type: 'object',
                     properties: {
@@ -78,6 +80,31 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
                     },
                     required: ['doctorId', 'date', 'timeSlot']
                 }
+            },
+            {
+                name: 'generate_invoice',
+                description: 'Generate a booking invoice summary for a patient with a specific doctor, date, and time. Use this when the user explicitly confirms they want to proceed with a doctor.',
+                inputSchema: {
+                    type: 'object',
+                    properties: {
+                        doctorId: { type: 'string' },
+                        date: { type: 'string', description: 'YYYY-MM-DD' },
+                        timeSlot: { type: 'string', description: '10:00-11:00' }
+                    },
+                    required: ['doctorId', 'date', 'timeSlot']
+                }
+            },
+            {
+                name: 'update_slots',
+                description: 'Update the conversation\'s memory with the extracted symptom, date, or time as soon as the user provides it.',
+                inputSchema: {
+                    type: 'object',
+                    properties: {
+                        symptom: { type: 'string', description: 'The symptom described by the patient' },
+                        date: { type: 'string', description: 'Date in YYYY-MM-DD format' },
+                        time: { type: 'string', description: '1-hour time slot (e.g. 10:00-11:00)' }
+                    }
+                }
             }
         ]
     };
@@ -90,7 +117,17 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         if (name === 'determine_specialty') {
             const specialty = await determineSpecialty(args.symptom);
             return {
-                content: [{ type: 'text', text: specialty || 'General Physician' }]
+                content: [{ type: 'text', text: JSON.stringify({ specialty: specialty || 'General Physician' }) }]
+            };
+        }
+
+        if (name === 'update_slots') {
+            return {
+                content: [{ type: 'text', text: JSON.stringify({ 
+                    symptom: args.symptom || null,
+                    date: args.date || null,
+                    time: args.time || null
+                }) }]
             };
         }
         
@@ -130,6 +167,31 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
                     doctorName: doctor.name, 
                     date: args.date, 
                     slots: formattedSlots 
+                }) }]
+            };
+        }
+
+        if (name === 'generate_invoice') {
+            const doctor = await Doctor.findById(args.doctorId);
+            if (!doctor) {
+                throw new Error('Doctor not found');
+            }
+            const fee = doctor.fee || 500;
+            const tax = Math.round(fee * 0.18);
+            const total = fee + tax;
+
+            return {
+                content: [{ type: 'text', text: JSON.stringify({
+                    doctorId: doctor._id,
+                    doctorName: doctor.name,
+                    specialization: doctor.specialization,
+                    date: args.date,
+                    timeSlot: args.timeSlot,
+                    hospital: doctor.hospital,
+                    address: doctor.address,
+                    fee,
+                    tax,
+                    total
                 }) }]
             };
         }
@@ -178,6 +240,32 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
     }
 });
 
-const transport = new StdioServerTransport();
-await server.connect(transport);
-console.error('MediQ MCP Server running on stdio');
+// Helper for In-Process MCP Client connection
+let connectedMcpClient = null;
+
+export const getMcpClient = async () => {
+    if (connectedMcpClient) return connectedMcpClient;
+
+    const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+    const client = new Client({
+        name: 'mediq-internal-client',
+        version: '1.0.0'
+    }, {
+        capabilities: {}
+    });
+
+    await server.connect(serverTransport);
+    await client.connect(clientTransport);
+
+    connectedMcpClient = client;
+    return connectedMcpClient;
+};
+
+// If executed directly from command line, run stdio server
+if (process.argv[1] && process.argv[1].includes('mcpServer.js')) {
+    const transport = new StdioServerTransport();
+    await server.connect(transport);
+    console.error('MediQ MCP Server running on stdio');
+}
+
+export { server };

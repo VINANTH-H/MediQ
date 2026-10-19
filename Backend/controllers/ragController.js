@@ -9,8 +9,10 @@ import { generateHourlySlots } from '../utils/timeUtils.js';
 import { ChatGoogleGenerativeAI } from '@langchain/google-genai';
 import { HumanMessage, AIMessage, SystemMessage, ToolMessage } from '@langchain/core/messages';
 import { z } from 'zod';
-import { tool } from '@langchain/core/tools';
 
+import { getMcpClient } from '../mcpServer.js';
+
+// Schemas for tool binding (synced with MCP Tool definitions)
 const searchDoctorsSchema = z.object({
     specialty: z.string().describe("The medical specialty required (e.g. General Physician)"),
     date: z.string().describe("The date for the appointment in YYYY-MM-DD format"),
@@ -34,28 +36,26 @@ const updateSlotsSchema = z.object({
     time: z.string().optional()
 });
 
-const tools = [
-    {
-        name: "search_doctors",
-        description: "Search for available doctors by specialty, date, and time slot. Use this when the user is ready to see a list of doctors.",
-        schema: searchDoctorsSchema
-    },
-    {
-        name: "check_available_slots",
-        description: "Check available 1-hour time slots for a specific doctor on a specific date.",
-        schema: checkAvailableSlotsSchema
-    },
-    {
-        name: "generate_invoice",
-        description: "Generate a booking invoice summary for a patient with a specific doctor, date, and time. Use this when the user explicitly confirms they want to proceed with a doctor.",
-        schema: generateInvoiceSchema
-    },
-    {
-        name: "update_slots",
-        description: "Update the conversation's memory with the extracted symptom, date, or time as soon as the user provides it.",
-        schema: updateSlotsSchema
-    }
-];
+const determineSpecialtySchema = z.object({
+    symptom: z.string().describe("The symptom described by the patient")
+});
+
+const bookAppointmentSchema = z.object({
+    doctorId: z.string(),
+    date: z.string().describe("YYYY-MM-DD"),
+    timeSlot: z.string().describe("10:00-11:00"),
+    symptoms: z.string().optional()
+});
+
+// Map MCP tool names to Zod schemas for LangChain binding
+const schemaMap = {
+    search_doctors: searchDoctorsSchema,
+    check_available_slots: checkAvailableSlotsSchema,
+    generate_invoice: generateInvoiceSchema,
+    update_slots: updateSlotsSchema,
+    determine_specialty: determineSpecialtySchema,
+    book_appointment: bookAppointmentSchema
+};
 
 // Helper to convert DB messages to Langchain messages
 const convertMessages = (messages) => {
@@ -88,6 +88,19 @@ const chat = async (req, res) => {
             });
         }
 
+        // 1. Get MCP Client connected to mcpServer
+        const mcpClient = await getMcpClient();
+
+        // 2. Discover available tools dynamically from MCP Server
+        const mcpToolsList = await mcpClient.listTools();
+        
+        // 3. Map MCP tool definitions into LangChain compatible tools
+        const tools = mcpToolsList.tools.map(mcpTool => ({
+            name: mcpTool.name,
+            description: mcpTool.description,
+            schema: schemaMap[mcpTool.name] || z.object({})
+        }));
+
         const model = new ChatGoogleGenerativeAI({
             modelName: 'gemini-3.6-flash',
             model: 'gemini-3.6-flash',
@@ -95,10 +108,10 @@ const chat = async (req, res) => {
             temperature: 0.1
         });
 
-        const modelWithTools = model.bindTools(tools);  // bindTools is the correct LangChain method
+        // 4. Bind MCP tools to Gemini via LangChain
+        const modelWithTools = model.bindTools(tools);
 
-        // Build the Sliding Window prompt
-        // System Prompt + Last 6 messages
+        // Build the Sliding Window prompt (System Prompt + Last 6 messages)
         const recentMessages = conversation.messages.slice(-6);
         const currentSlots = JSON.stringify(conversation.slots || {});
         const today = new Date().toDateString();
@@ -127,6 +140,15 @@ Always be concise and polite.`
         if (aiResponse.tool_calls && aiResponse.tool_calls.length > 0) {
             const toolCall = aiResponse.tool_calls[0]; // Handle first tool call
 
+            // ⚡ EXECUTE TOOL CALL VIA MCP SERVER!
+            const mcpToolResponse = await mcpClient.callTool({
+                name: toolCall.name,
+                arguments: toolCall.args
+            });
+
+            const mcpResultText = mcpToolResponse.content[0]?.text || "{}";
+            const mcpResultData = JSON.parse(mcpResultText);
+
             if (toolCall.name === 'update_slots') {
                 const { symptom, date, time } = toolCall.args;
                 if (!conversation.slots) conversation.slots = {};
@@ -134,18 +156,30 @@ Always be concise and polite.`
                 if (date) conversation.slots.date = date;
                 if (time) conversation.slots.time = time;
                 
-                // If all 3 required slots are filled, manually trigger the search logic
+                // If all 3 required slots are filled, trigger RAG and doctor search via MCP
                 if (conversation.slots.symptom && conversation.slots.date && conversation.slots.time) {
-                    const searchSpec = await determineSpecialty(conversation.slots.symptom);
                     
-                    // Save the calculated specialty back to the slots so it shows up in the JSON state
+                    // Call determine_specialty via MCP Server!
+                    const mcpSpecRes = await mcpClient.callTool({
+                        name: 'determine_specialty',
+                        arguments: { symptom: conversation.slots.symptom }
+                    });
+                    const specData = JSON.parse(mcpSpecRes.content[0].text);
+                    const searchSpec = specData.specialty;
+
                     conversation.slots.specialty = searchSpec;
 
-                    const doctorsFound = await searchDoctors({ 
-                        specialty: searchSpec || 'General Physician', 
-                        date: conversation.slots.date, 
-                        time: conversation.slots.time 
+                    // Call search_doctors via MCP Server!
+                    const mcpDocRes = await mcpClient.callTool({
+                        name: 'search_doctors',
+                        arguments: {
+                            specialty: searchSpec || 'General Physician',
+                            date: conversation.slots.date,
+                            time: conversation.slots.time
+                        }
                     });
+
+                    const doctorsFound = JSON.parse(mcpDocRes.content[0].text);
 
                     if (doctorsFound.length > 0) {
                         aiMessageText = `I found the following ${searchSpec || 'General Physician'} specialists for your requested slot. Which doctor would you like to book with?`;
@@ -182,15 +216,29 @@ Always be concise and polite.`
 
             if (toolCall.name === 'search_doctors') {
                 const { specialty, date, time } = toolCall.args;
-                // Determine specialty if they passed a symptom instead
                 let searchSpec = specialty;
+                
                 if (specialty && specialty.toLowerCase() !== 'general physician') {
                     // Keep provided specialty
                 } else if (conversation.slots?.symptom) {
-                    searchSpec = await determineSpecialty(conversation.slots.symptom);
+                    const mcpSpecRes = await mcpClient.callTool({
+                        name: 'determine_specialty',
+                        arguments: { symptom: conversation.slots.symptom }
+                    });
+                    const specData = JSON.parse(mcpSpecRes.content[0].text);
+                    searchSpec = specData.specialty;
                 }
 
-                const doctorsFound = await searchDoctors({ specialty: searchSpec || 'General Physician', date, time });
+                const mcpDocRes = await mcpClient.callTool({
+                    name: 'search_doctors',
+                    arguments: {
+                        specialty: searchSpec || 'General Physician',
+                        date,
+                        time
+                    }
+                });
+
+                const doctorsFound = JSON.parse(mcpDocRes.content[0].text);
 
                 if (doctorsFound.length > 0) {
                     aiMessageText = `I found the following ${searchSpec || 'General Physician'} specialists for your requested slot. Which doctor would you like to book with?`;
@@ -216,41 +264,30 @@ Always be concise and polite.`
 
             if (toolCall.name === 'generate_invoice') {
                 try {
-                    const patientId = req.user.id;
-                    const patientName = req.user.name;
-                    const patientPhone = req.user.phone || "N/A";
+                    const patientName = req.user?.name || "Patient";
+                    const patientPhone = req.user?.phone || "N/A";
 
                     const { doctorId: docId, date, timeSlot } = toolCall.args;
-                    const doctor = await Doctor.findById(docId);
                     
-                    if (!doctor) {
-                        aiMessageText = `I couldn't find that doctor in our system. Please try again.`;
-                    } else {
-                        aiMessageText = `Here is your booking summary with ${doctor.name}. Please review and click Book Appointment to confirm.`;
+                    // Call generate_invoice via MCP Server!
+                    const mcpInvoiceRes = await mcpClient.callTool({
+                        name: 'generate_invoice',
+                        arguments: { doctorId: docId, date, timeSlot }
+                    });
 
-                        const fee = doctor.fee || 500;
-                        const tax = Math.round(fee * 0.18);
-                        const total = fee + tax;
+                    const invoiceData = JSON.parse(mcpInvoiceRes.content[0].text);
 
-                        uiComponent = {
-                            type: "booking_invoice",
-                            data: {
-                                doctorId: docId,
-                                doctorName: doctor.name,
-                                specialization: doctor.specialization,
-                                date: date,
-                                timeSlot: timeSlot,
-                                hospital: doctor.hospital,
-                                address: doctor.address,
-                                patientName,
-                                patientPhone,
-                                fee,
-                                tax,
-                                total,
-                                symptom: conversation.slots?.symptom || 'General Consultation'
-                            }
-                        };
-                    }
+                    aiMessageText = `Here is your booking summary with ${invoiceData.doctorName}. Please review and click Book Appointment to confirm.`;
+
+                    uiComponent = {
+                        type: "booking_invoice",
+                        data: {
+                            ...invoiceData,
+                            patientName,
+                            patientPhone,
+                            symptom: conversation.slots?.symptom || 'General Consultation'
+                        }
+                    };
                 } catch (error) {
                     aiMessageText = `An error occurred while generating the invoice. Please try again.`;
                 }
