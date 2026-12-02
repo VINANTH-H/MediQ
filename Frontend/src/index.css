@@ -3,23 +3,39 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* MediQ Brand Palette */
-  --color-brand: #6D28D9;
-  --color-brand-hover: #5B21B6;
-  --color-brand-soft: #EDE9FE;
-  --color-brand-border: #DDD6FE;
 
-  --color-surface: #FFFFFF;
-  --color-bg: #F3F4F6;
-  --color-card: #FFFFFF;
 
-  --color-text-heading: #111827;
-  --color-text-body: #6B7280;
-  --color-text-dim: #9CA3AF;
 
-  --color-border: #E5E7EB;
+  /* --- [1] BRAND PRIMARY SCALE (Used by Buttons, Icons, Badges, Highlights) --- */
+  --color-violet-50: #F5F3FF;
+  /* Light tint for badges and card backgrounds */
+  --color-violet-100: #EDE9FE;
+  /* Avatar backgrounds, subtle hover highlights */
+  --color-violet-200: #DDD6FE;
+  /* Light borders */
+  --color-violet-300: #C4B5FD;
+  --color-violet-400: #A78BFA;
+  /* Dark-mode accent text */
+  --color-violet-500: #8B5CF6;
+  --color-violet-600: #7C3AED;
+  /* PRIMARY COLOR (Icons, text highlights) */
+  --color-violet-700: #15803D;
+  /* BUTTONS, LOGOS & MAIN CALL-TO-ACTIONS */
+  --color-violet-800: #5B21B6;
+  /* Button hover/active states */
+  --color-violet-900: #4C1D95;
+  --color-violet-950: #2E1065;
+  /* Dark-mode badge backgrounds */
+
+  /* --- [2] SEMANTIC ALIASES (Optional helper classes: bg-brand, text-brand) --- */
+  --color-brand: var(--color-violet-700);
+  --color-brand-hover: var(--color-violet-800);
+  --color-brand-soft: var(--color-violet-100);
 }
 
+/* =========================================================================
+   🌙 GLOBAL APP BACKGROUNDS (Light & Dark Mode)
+   ========================================================================= */
 body {
   @apply bg-gray-50 text-gray-900 transition-colors duration-200;
 }

@@ -41,6 +41,7 @@ function App() {
 
         </Route>
       </Route>
+
       {/* User Related Routes */}
       <Route element={<ProtectedRoute allowedRoles={["user"]} />}>
         <Route path="/user" element={<UserLayout />}>
@@ -56,12 +57,13 @@ function App() {
         </Route>
       </Route>
       {/* outside the outlet , Because we dont want the sidebar to be visible during the signup */}
-      
+
       <Route path="/user/signup" element={<UserSignupPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/signup" element={<SignupPage />} />
       <Route path="/doctor/signup" element={<DoctorSignupPage />} />
       <Route path="/" element={<LandingPage />} />
+
       {/* Admin Related Routes */}
       <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
         <Route path="/admin" element={<AdminLayout />}>

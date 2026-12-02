@@ -5,7 +5,7 @@ dotenv.config();
 async function run() {
     try {
         const model = new ChatGoogleGenerativeAI({
-            modelName: 'gemini-2.0-flash',
+            model: 'gemini-flash-lite-latest',
             apiKey: process.env.GEMINI_API_KEY
         });
         const res = await model.invoke("Hello");
