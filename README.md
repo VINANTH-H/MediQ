@@ -1,4 +1,4 @@
-# MediQ — AI-Powered Medical Appointment & Triage Platform
+# MediQ — AI-Powered Medical Appointment Booking Platform
 
 MediQ is a full-stack healthcare appointment booking platform built with **React**, **Node.js/Express**, and **MongoDB**, featuring an **agentic AI consultation assistant** powered by **Google Gemini**, **LangChain**, the **Model Context Protocol (MCP)**, and **Retrieval-Augmented Generation (RAG)** via **MongoDB Atlas Vector Search**.
 
